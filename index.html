@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zez · Game Tester</title>
+<meta name="description" content="Zez, Roblox game tester on PC, mobile and console. Games tested, bug reports and how to contact me.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a1020; --card:#111b30; --deep:#0c1425; --line:#22324f; --chip:#19263f;
+  --text:#eaf1ff; --mute:#9fb0cc; --accent:#7cc4ff; --accent-ink:#06121f; --live:#5eead4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 520px at 12% -10%,#16294d 0,transparent 60%),var(--bg);color:var(--text);font-family:Outfit,system-ui,sans-serif;line-height:1.55;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+#intro{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;text-align:center;cursor:pointer;z-index:10;transition:opacity .5s}
+#intro.gone{opacity:0;pointer-events:none}
+#intro h1{font-size:clamp(3.5rem,14vw,8rem);font-weight:800;margin:0;letter-spacing:-.03em;line-height:1}
+#intro p{color:var(--mute);margin:1rem 0 0}
+
+main{max-width:960px;margin:0 auto;padding:4rem 1.25rem 3rem}
+.hero{text-align:center;padding:2rem 0 2.5rem}
+.hero h2{font-size:clamp(2rem,6vw,3.2rem);margin:0 0 .5rem;font-weight:800;letter-spacing:-.02em}
+.hero p{max-width:34rem;margin:0 auto 1.2rem;color:var(--mute)}
+.row{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+.row.left{justify-content:flex-start}
+
+.btn{display:inline-block;border:1px solid var(--line);background:var(--card);padding:.6rem 1.2rem;border-radius:999px;font-weight:600;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px);background:#18263f}
+.btn.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.main:hover{background:#a3d6ff}
+.btn.light{background:var(--text);color:#0a1020;border-color:var(--text)}
+.btn.light:hover{background:#fff}
+.btn.small{padding:.4rem .9rem;font-size:.9rem}
+
+.tabs{display:flex;gap:.25rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.3rem;margin:0 0 2rem}
+.tabs button{flex:1;border:0;background:none;padding:.6rem .5rem;border-radius:999px;font-weight:600;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--accent);color:var(--accent-ink)}
+section[hidden]{display:none}
+h3{font-size:1.8rem;margin:0 0 1rem;letter-spacing:-.01em}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem}
+.tag{display:inline-block;border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:.1rem .7rem;font-size:.85rem;font-weight:600}
+
+/* cartão de jogo: quadrado */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),290px));justify-content:center;gap:1rem}
+.game{position:relative;aspect-ratio:1/1;display:flex;flex-direction:column;gap:.75rem;padding:1.1rem}
+.head{display:flex;gap:.8rem;align-items:center;height:80px}
+.thumb{width:64px;height:64px;flex:none;border-radius:14px;background:var(--chip);border:1px solid var(--line);display:grid;place-items:center;font-size:1.8rem;font-weight:600;color:var(--mute);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.titles{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:.4rem}
+.game h4{margin:0;font-size:1.1rem;line-height:1.2;letter-spacing:.015em}
+.lines{display:flex;flex-direction:column;gap:.2rem}
+.line{margin:0;font-size:.95rem;color:var(--mute)}
+.line.members{color:var(--accent);font-weight:600}
+.line.playing{color:var(--live);font-weight:600}
+.game .actions{margin-top:auto;gap:.4rem}
+.game .btn.small{padding:.35rem .75rem;font-size:.85rem}
+.details{display:none;position:absolute;inset:0;background:var(--card);border-radius:16px;padding:.9rem;flex-direction:column;gap:.6rem;z-index:2}
+.game.open .details{display:flex}
+.details .btn{align-self:flex-start}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;flex:1}
+.stat{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:.35rem .7rem;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
+.stat b{display:block;font-size:1.05rem}
+.stat span{color:var(--mute);font-size:.8rem}
+.toolbar{margin:-.4rem 0 1rem}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.skills h4{margin:0 0 .3rem}
+.skills p{margin:0;color:var(--mute)}
+
+.ticket{display:grid;gap:.9rem}
+.ticket dl{margin:0;display:grid;grid-template-columns:9rem 1fr;gap:.5rem 1rem}
+.ticket dt{color:var(--mute)}
+.ticket dd{margin:0}
+.sev{display:flex;gap:.4rem;flex-wrap:wrap}
+.sev button{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:.15rem .8rem;font-size:.9rem}
+.sev button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+ol.steps{margin:0;padding-left:1.2rem}
+.note{color:var(--mute);font-size:.9rem;margin-top:.8rem}
+
+.contact{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.contact .who{flex:1;min-width:10rem}
+.contact strong{font-size:1.2rem}
+.contact span{color:var(--mute)}
+
+.can{margin-top:2.5rem;text-align:center}
+.can h3{font-size:1.15rem;margin:0 0 .8rem}
+.can .row span{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:.35rem .9rem;font-weight:600;font-size:.9rem}
+
+footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:2rem}
+#toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,2rem);background:var(--text);color:#0a1020;padding:.6rem 1.1rem;border-radius:999px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:560px){.ticket dl{grid-template-columns:1fr}.ticket dt{margin-top:.4rem}.stats{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div id="intro" role="button" tabindex="0" aria-label="Enter the portfolio">
+  <div>
+    <h1>Zez</h1>
+    <p>click anywhere to enter</p>
+  </div>
+</div>
+
+<main>
+  <header class="hero">
+    <h2>Roblox game tester</h2>
+    <p>I play games before players do, find what breaks, and write bug reports your team can reproduce on the first try.</p>
+    <div class="row" style="margin-bottom:1.5rem">
+      <span class="tag">PC</span><span class="tag">Mobile</span><span class="tag">Console</span>
+    </div>
+    <div class="row">
+      <button class="btn main" id="msgBtn">Message me</button>
+      <button class="btn" id="robloxBtn">My Roblox</button>
+      <button class="btn" data-go="games">See games</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" aria-selected="true" data-tab="games">Games</button>
+    <button role="tab" aria-selected="false" data-tab="skills">Skills</button>
+    <button role="tab" aria-selected="false" data-tab="bugs">Bug report</button>
+    <button role="tab" aria-selected="false" data-tab="contact">Contact</button>
+  </nav>
+
+  <section id="games">
+    <h3>Games I test</h3>
+    <div class="toolbar"><button class="btn small" id="expandAll">Expand all</button></div>
+    <div class="grid" id="gameGrid"></div>
+  </section>
+
+  <section id="skills" hidden>
+    <h3>Skills</h3>
+    <div class="skills">
+      <div class="card"><h4>Finding bugs</h4><p>I try the normal path first, then the strange one: spamming buttons, rejoining mid-action, switching devices.</p></div>
+      <div class="card"><h4>Clear reports</h4><p>Every report has steps, expected result, actual result and proof, so a developer can reproduce it fast.</p></div>
+      <div class="card"><h4>Testing on every device</h4><p>I check the same game on PC, mobile and console, because bugs often show up on only one of them.</p></div>
+      <div class="card"><h4>Retesting fixes</h4><p>I check that a fix works and that nothing next to it broke.</p></div>
+    </div>
+  </section>
+
+  <section id="bugs" hidden>
+    <h3>Example bug report</h3>
+    <article class="card ticket">
+      <dl>
+        <dt>Title</dt><dd>Pet disappears after rejoining the server</dd>
+        <dt>Game</dt><dd>Example game</dd>
+        <dt>Severity</dt>
+        <dd><div class="sev" id="sev">
+          <button aria-pressed="false">Minor</button>
+          <button aria-pressed="true">Major</button>
+          <button aria-pressed="false">Critical</button>
+        </div></dd>
+        <dt>Steps</dt>
+        <dd><ol class="steps">
+          <li>Equip a pet from the inventory.</li>
+          <li>Leave the game and rejoin the same server.</li>
+          <li>Open the inventory.</li>
+        </ol></dd>
+        <dt>Expected</dt><dd>The pet is still equipped.</dd>
+        <dt>Actual</dt><dd>The pet is gone from the inventory.</dd>
+        <dt>Device</dt><dd>PC, Roblox app</dd>
+      </dl>
+      <p class="note">This is a made-up example to show how I write reports. Real ones come with a screenshot or video.</p>
+    </article>
+  </section>
+
+  <section id="contact" hidden>
+    <h3>Message me</h3>
+    <div class="card contact">
+      <div class="who"><strong>Zez</strong><br><span>zez1314 on Discord</span></div>
+      <button class="btn main" id="msgBtn2">Message me on Discord</button>
+      <button class="btn" id="robloxBtn2">My Roblox</button>
+    </div>
+    <p class="note">On Discord, tap Message on my profile to open our DMs.</p>
+  </section>
+
+  <div class="card can">
+    <h3>What I can do</h3>
+    <div class="row">
+      <span>Find and report bugs</span>
+      <span>Test on PC, mobile and console</span>
+      <span>Retest fixes after updates</span>
+      <span>Give feedback on gameplay and UI</span>
+    </div>
+  </div>
+
+  <footer>© 2026 Zez</footer>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+/* ===== EDIT HERE ===== */
+const DISCORD_USER_ID = "1430646897651093526";
+const DISCORD_USERNAME = "zez1314";
+const ROBLOX_URL = "https://www.roblox.com/users/7221923064/profile";
+
+/* placeId = o número no link do jogo; invite = o código no fim do link do Discord;
+   peak = escreve tu à mão (o Roblox não dá este número). */
+const GAMES = [
+  { name:"Find The Anomaly", placeId:"104950695908342", invite:"w76yn6BZVx", peak:"20k+",
+    robloxUrl:"https://www.roblox.com/games/104950695908342/Find-The-Anomaly",
+    discordUrl:"https://discord.gg/w76yn6BZVx" },
+  { name:"Survive Deep In The Woods", placeId:"139020444733179", invite:"3BVBSDX6Ud", peak:"15k+",
+    robloxUrl:"https://www.roblox.com/games/139020444733179/Survive-Deep-in-the-Woods",
+    discordUrl:"https://discord.gg/3BVBSDX6Ud" }
+];
+/* ===================== */
+
+const $ = s => document.querySelector(s);
+const toast = msg => { const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast.id); toast.id=setTimeout(()=>t.classList.remove("show"),2600); };
+
+const intro = $("#intro");
+const enter = () => intro.classList.add("gone");
+intro.addEventListener("click", enter);
+intro.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" ") enter(); });
+
+function showTab(id){
+  document.querySelectorAll("section").forEach(s => s.hidden = s.id !== id);
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab===id));
+}
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { showTab(b.dataset.go); $("#games").scrollIntoView(); }));
+
+/* números: 89 982 nos cartões, 526.8M / 873.9K nos quadrados */
+const group = n => Number(n).toLocaleString("en").replace(/,/g, "\u202f");
+function compact(n){
+  n = Number(n);
+  if(n >= 1e9) return (n/1e9).toFixed(1).replace(/\.0$/,"") + "B";
+  if(n >= 1e6) return (n/1e6).toFixed(1).replace(/\.0$/,"") + "M";
+  if(n >= 1e5) return (n/1e3).toFixed(1).replace(/\.0$/,"") + "K";
+  return group(n);
+}
+const has = v => v !== undefined && v !== null;
+
+function linkBtn(label, url, cls){
+  const a = document.createElement("a");
+  a.className = "btn small " + cls; a.textContent = label; a.href = url; a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
+async function getJSON(u){ const r = await fetch(u); if(!r.ok) throw new Error("bad"); return r.json(); }
+async function getStats(g){
+  let d = {};
+  try{ d = await getJSON(`/api/stats?place=${g.placeId}&invite=${g.invite}`); }catch(e){}
+  if(!has(d.members)){
+    try{
+      const x = await getJSON(`https://discord.com/api/v10/invites/${g.invite}?with_counts=true`);
+      d.members = x.approximate_member_count; d.online = x.approximate_presence_count;
+    }catch(e){}
+  }
+  if(!has(d.playing) || !d.thumb){
+    try{
+      const u = await getJSON(`https://apis.roproxy.com/universes/v1/places/${g.placeId}/universe`);
+      const [a,b] = await Promise.allSettled([
+        getJSON(`https://games.roproxy.com/v1/games?universeIds=${u.universeId}`),
+        getJSON(`https://thumbnails.roproxy.com/v1/games/icons?universeIds=${u.universeId}&returnPolicy=PlaceHolder&size=256x256&format=Png&isCircular=false`)
+      ]);
+      if(a.status==="fulfilled" && a.value.data && a.value.data[0]){ const x=a.value.data[0]; if(!has(d.playing)){d.playing=x.playing; d.visits=x.visits; d.favorites=x.favoritedCount;} }
+      if(b.status==="fulfilled" && b.value.data && b.value.data[0] && !d.thumb) d.thumb = b.value.data[0].imageUrl;
+    }catch(e){}
+  }
+  return d;
+}
+
+const TILES = [["visits","Total visits"],["favorites","Favorites"],["playing","Playing now"],["members","Discord members"],["online","Online now"],["peak","Peak CCU"]];
+const grid = $("#gameGrid");
+
+GAMES.forEach(g => {
+  const el = document.createElement("div");
+  el.className = "card game";
+
+  const head = document.createElement("div"); head.className = "head";
+  const thumb = document.createElement("div"); thumb.className = "thumb"; thumb.textContent = g.name.charAt(0);
+  const titles = document.createElement("div"); titles.className = "titles";
+  const h = document.createElement("h4"); h.textContent = g.name;
+  const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = "Game Tester";
+  titles.append(h, tag); head.append(thumb, titles);
+
+  const lines = document.createElement("div"); lines.className = "lines";
+  const peak = document.createElement("p"); peak.className = "line"; peak.textContent = g.peak + " peak CCU";
+  const members = document.createElement("p"); members.className = "line members"; members.textContent = "– members · – online";
+  const playing = document.createElement("p"); playing.className = "line playing"; playing.textContent = "– playing now";
+  lines.append(peak, members, playing);
+
+  const actions = document.createElement("div"); actions.className = "row left actions";
+  const toggle = document.createElement("button");
+  toggle.className = "btn small"; toggle.textContent = "Details"; toggle.setAttribute("aria-expanded","false");
+  actions.append(linkBtn("Join Discord", g.discordUrl, ""), linkBtn("Play on Roblox", g.robloxUrl, "light"), toggle);
+
+  const details = document.createElement("div"); details.className = "details";
+  const st = document.createElement("div"); st.className = "stats";
+  const tileVal = {};
+  TILES.forEach(([k,label]) => {
+    const d = document.createElement("div"); d.className = "stat";
+    const b = document.createElement("b"); b.textContent = k==="peak" ? g.peak : "…";
+    const sp = document.createElement("span"); sp.textContent = label;
+    d.append(b, sp); st.appendChild(d); tileVal[k] = b;
+  });
+  const hide = document.createElement("button"); hide.className = "btn small"; hide.textContent = "Hide details";
+  hide.addEventListener("click", () => toggle.click());
+  details.append(st, hide);
+
+  el.append(head, lines, actions, details);
+  toggle.addEventListener("click", () => {
+    const o = el.classList.toggle("open");
+    toggle.textContent = o ? "Hide details" : "Details";
+    toggle.setAttribute("aria-expanded", o);
+  });
+  grid.appendChild(el);
+
+  async function load(){
+    const d = await getStats(g);
+    if(d.thumb && !thumb.querySelector("img")){
+      const img = document.createElement("img"); img.alt = g.name + " icon"; img.src = d.thumb;
+      thumb.textContent = ""; thumb.appendChild(img);
+    }
+    const f = (v, fn) => has(v) ? fn(v) : "–";
+    members.textContent = `${f(d.members, group)} members · ${f(d.online, group)} online`;
+    playing.textContent = `${f(d.playing, group)} playing now`;
+    tileVal.visits.textContent = f(d.visits, compact);
+    tileVal.favorites.textContent = f(d.favorites, compact);
+    tileVal.playing.textContent = f(d.playing, group);
+    tileVal.members.textContent = f(d.members, group);
+    tileVal.online.textContent = f(d.online, group);
+  }
+  load();
+  setInterval(load, 60000);
+});
+
+$("#expandAll").addEventListener("click", e => {
+  const cards = [...document.querySelectorAll(".game")];
+  const open = cards.some(c => !c.classList.contains("open"));
+  cards.forEach(c => {
+    c.classList.toggle("open", open);
+    const b = c.querySelector("button[aria-expanded]");
+    b.setAttribute("aria-expanded", open); b.textContent = open ? "Hide details" : "Details";
+  });
+  e.target.textContent = open ? "Collapse all" : "Expand all";
+});
+
+document.querySelectorAll("#sev button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#sev button").forEach(x => x.setAttribute("aria-pressed", x===b));
+}));
+
+function openDiscord(){
+  if(DISCORD_USER_ID){ window.open("https://discord.com/users/"+DISCORD_USER_ID, "_blank", "noopener"); return; }
+  if(navigator.clipboard) navigator.clipboard.writeText(DISCORD_USERNAME).then(()=>toast("Discord username copied: "+DISCORD_USERNAME), ()=>toast("My Discord: "+DISCORD_USERNAME));
+  else toast("My Discord: "+DISCORD_USERNAME);
+}
+function openRoblox(){
+  if(ROBLOX_URL) window.open(ROBLOX_URL, "_blank", "noopener");
+  else toast("Roblox link coming soon");
+}
+["#msgBtn","#msgBtn2"].forEach(s => $(s).addEventListener("click", openDiscord));
+["#robloxBtn","#robloxBtn2"].forEach(s => $(s).addEventListener("click", openRoblox));
+</script>
+</body>
+</html>
