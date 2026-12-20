@@ -37,6 +37,14 @@ main{max-width:960px;margin:0 auto;padding:4rem 1.25rem 3rem}
 [hidden]{display:none!important}
 .music{position:fixed;right:1rem;bottom:1rem;z-index:15;box-shadow:0 6px 20px rgba(0,0,0,.45)}
 .stack{display:grid;gap:1rem}
+.sub{margin-top:2.5rem}
+.also{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),290px));justify-content:center;gap:1rem}
+.mini{display:flex;flex-direction:column;gap:.5rem;padding:1rem 1.2rem}
+.mini h4{margin:0;font-size:1.05rem;letter-spacing:.015em}
+.mini p{margin:0;color:var(--mute);font-size:.95rem}
+.avail dl{margin:0;display:grid;grid-template-columns:7rem 1fr;gap:.7rem 1rem}
+.avail dt{color:var(--mute)}
+.avail dd{margin:0}
 .review h4{margin:0 0 .3rem;font-size:1.15rem}
 .review p{margin:0;color:var(--mute)}
 .credit{margin:.4rem 0 0;font-size:.8rem}
@@ -109,7 +117,7 @@ ol.steps{margin:0;padding-left:1.2rem}
 footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:2rem}
 #toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,2rem);background:var(--text);color:#0a1020;padding:.6rem 1.1rem;border-radius:999px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:20}
 #toast.show{opacity:1;transform:translate(-50%,0)}
-@media (max-width:560px){.tabs button{font-size:.78rem;padding:.55rem .15rem}.ticket dl{grid-template-columns:1fr}.ticket dt{margin-top:.4rem}.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.avail dl{grid-template-columns:1fr;gap:.2rem}.avail dd{margin-bottom:.6rem}.tabs button{font-size:.78rem;padding:.55rem .15rem}.ticket dl{grid-template-columns:1fr}.ticket dt{margin-top:.4rem}.stats{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -150,6 +158,9 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:2rem}
     <h3>Games I test</h3>
     <div class="toolbar"><button class="btn small" id="expandAll">Expand all</button></div>
     <div class="grid" id="gameGrid"></div>
+
+    <h3 class="sub">Also tested</h3>
+    <div class="also" id="alsoList"></div>
   </section>
 
   <section id="skills" hidden>
@@ -201,6 +212,16 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:2rem}
       <button class="btn" id="robloxBtn2">My Roblox</button>
     </div>
     <p class="note">On Discord, tap Message on my profile to open our DMs.</p>
+
+    <h3 class="sub">Availability</h3>
+    <div class="card avail">
+      <dl>
+        <dt>Days</dt><dd>Fridays, Saturdays and Sundays. Always on public holidays. Every day during summer, winter and Easter breaks.</dd>
+        <dt>Hours</dt><dd>09:30 to 23:30 Lisbon time (GMT+0, or GMT+1 in summer), with breaks for lunch and dinner</dd>
+        <dt>US Eastern</dt><dd>04:30 to 18:30 Eastern Time (ET)</dd>
+        <dt>Languages</dt><dd>Portuguese and English</dd>
+      </dl>
+    </div>
   </section>
 
   <div class="card can">
@@ -234,6 +255,14 @@ const MUSIC_CREDIT = "";
 
 /* REVIEWS: quando alguém te der uma review, acrescenta uma linha como a de baixo
    (sem as duas barras // no início). Cada linha acaba com uma vírgula. */
+/* ALSO TESTED: jogos mais pequenos. Para acrescentar um, copia uma linha e muda os dados.
+   Se tiveres o link do jogo no Roblox, escreve-o em url e aparece o botão "Play on Roblox". */
+const ALSO_TESTED = [
+  { name:"My Shiny Teeth", peak:"15k+", url:"" },
+  { name:"Split The Sea", peak:"15k+", url:"" },
+  { name:"Crazy Skidlets", peak:"1k+", url:"" }
+];
+
 const REVIEWS = [
   // { name:"Nome da pessoa", text:"O que a pessoa disse." },
 ];
@@ -424,6 +453,17 @@ if(!REVIEWS.length){
     c.append(h, t); rl.appendChild(c);
   });
 }
+/* also tested */
+const al = $("#alsoList");
+ALSO_TESTED.forEach(g => {
+  const c = document.createElement("div"); c.className = "card mini";
+  const h = document.createElement("h4"); h.textContent = g.name;
+  const t = document.createElement("span"); t.className = "tag"; t.textContent = "Game Tester"; t.style.alignSelf = "flex-start";
+  const pk = document.createElement("p"); pk.textContent = g.peak + " peak CCU";
+  c.append(h, t, pk);
+  if(g.url){ const b = linkBtn("Play on Roblox", g.url, "light"); b.style.alignSelf = "flex-start"; c.appendChild(b); }
+  al.appendChild(c);
+});
 </script>
 </body>
 </html>
