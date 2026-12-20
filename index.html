@@ -29,6 +29,17 @@ main{max-width:960px;margin:0 auto;padding:4rem 1.25rem 3rem}
 .hero{text-align:center;padding:2rem 0 2.5rem}
 .hero h2{font-size:clamp(2rem,6vw,3.2rem);margin:0 0 .5rem;font-weight:800;letter-spacing:-.02em}
 .hero p{max-width:34rem;margin:0 auto 1.2rem;color:var(--mute)}
+.avatar{position:relative;width:88px;height:88px;border-radius:50%;margin:0 auto 1rem;background:var(--chip);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center;font-size:2.2rem;font-weight:800;color:var(--mute)}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hero .name{font-size:clamp(3rem,10vw,4.6rem);line-height:1;font-weight:800;letter-spacing:-.03em;margin:0 0 .5rem}
+.hero .handle{color:var(--mute);margin:0 auto 1rem}
+.hero .row.tags{margin-bottom:1.2rem}
+[hidden]{display:none!important}
+.music{position:fixed;right:1rem;bottom:1rem;z-index:15;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.stack{display:grid;gap:1rem}
+.review h4{margin:0 0 .3rem;font-size:1.15rem}
+.review p{margin:0;color:var(--mute)}
+.credit{margin:.4rem 0 0;font-size:.8rem}
 .row{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
 .row.left{justify-content:flex-start}
 
@@ -98,7 +109,7 @@ ol.steps{margin:0;padding-left:1.2rem}
 footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:2rem}
 #toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,2rem);background:var(--text);color:#0a1020;padding:.6rem 1.1rem;border-radius:999px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:20}
 #toast.show{opacity:1;transform:translate(-50%,0)}
-@media (max-width:560px){.ticket dl{grid-template-columns:1fr}.ticket dt{margin-top:.4rem}.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.tabs button{font-size:.78rem;padding:.55rem .15rem}.ticket dl{grid-template-columns:1fr}.ticket dt{margin-top:.4rem}.stats{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -107,17 +118,19 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:2rem}
 <div id="intro" role="button" tabindex="0" aria-label="Enter the portfolio">
   <div>
     <h1>Zez</h1>
-    <p>click anywhere to enter</p>
+    <p>click anywhere to enter ♪</p>
   </div>
 </div>
 
 <main>
   <header class="hero">
-    <h2>Roblox game tester</h2>
-    <p>I play games before players do, find what breaks, and write bug reports your team can reproduce on the first try.</p>
-    <div class="row" style="margin-bottom:1.5rem">
+    <div class="avatar"><span>Z</span><img src="avatar.png" alt="Zez" onerror="this.remove()"></div>
+    <h2 class="name">Zez</h2>
+    <p class="handle">@zez1314 · Roblox game tester</p>
+    <div class="row tags">
       <span class="tag">PC</span><span class="tag">Mobile</span><span class="tag">Console</span>
     </div>
+    <p>I test Roblox games on PC, mobile and console. I find bugs before players do and write reports your team can reproduce on the first try.</p>
     <div class="row">
       <button class="btn main" id="msgBtn">Message me</button>
       <button class="btn" id="robloxBtn">My Roblox</button>
@@ -129,6 +142,7 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:2rem}
     <button role="tab" aria-selected="true" data-tab="games">Games</button>
     <button role="tab" aria-selected="false" data-tab="skills">Skills</button>
     <button role="tab" aria-selected="false" data-tab="bugs">Bug report</button>
+    <button role="tab" aria-selected="false" data-tab="reviews">Reviews</button>
     <button role="tab" aria-selected="false" data-tab="contact">Contact</button>
   </nav>
 
@@ -174,6 +188,11 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:2rem}
     </article>
   </section>
 
+  <section id="reviews" hidden>
+    <h3>What people say</h3>
+    <div class="stack" id="reviewList"></div>
+  </section>
+
   <section id="contact" hidden>
     <h3>Message me</h3>
     <div class="card contact">
@@ -194,15 +213,30 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:2rem}
     </div>
   </div>
 
-  <footer>© 2026 Zez</footer>
+  <footer>© 2026 Zez<p class="credit" id="credit" hidden></p></footer>
 </main>
 <div id="toast" role="status"></div>
+<audio id="bgm" loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+  <source src="music.ogg" type="audio/ogg">
+</audio>
+<button class="btn small music" id="musicBtn" aria-pressed="false" hidden>♪ Music on</button>
 
 <script>
 /* ===== EDIT HERE ===== */
 const DISCORD_USER_ID = "1430646897651093526";
 const DISCORD_USERNAME = "zez1314";
 const ROBLOX_URL = "https://www.roblox.com/users/7221923064/profile";
+
+/* MÚSICA: põe o ficheiro music.mp3 (ou music.ogg) na mesma pasta do index.html.
+   Se a música precisar de crédito, escreve-o aqui entre as aspas. Se não precisar, deixa vazio. */
+const MUSIC_CREDIT = "";
+
+/* REVIEWS: quando alguém te der uma review, acrescenta uma linha como a de baixo
+   (sem as duas barras // no início). Cada linha acaba com uma vírgula. */
+const REVIEWS = [
+  // { name:"Nome da pessoa", text:"O que a pessoa disse." },
+];
 
 /* placeId = o número no link do jogo; invite = o código no fim do link do Discord;
    peak = escreve tu à mão (o Roblox não dá este número). */
@@ -220,7 +254,7 @@ const $ = s => document.querySelector(s);
 const toast = msg => { const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast.id); toast.id=setTimeout(()=>t.classList.remove("show"),2600); };
 
 const intro = $("#intro");
-const enter = () => intro.classList.add("gone");
+const enter = () => { intro.classList.add("gone"); startMusic(); };
 intro.addEventListener("click", enter);
 intro.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" ") enter(); });
 
@@ -363,6 +397,33 @@ function openRoblox(){
 }
 ["#msgBtn","#msgBtn2"].forEach(s => $(s).addEventListener("click", openDiscord));
 ["#robloxBtn","#robloxBtn2"].forEach(s => $(s).addEventListener("click", openRoblox));
+/* música */
+const bgm = $("#bgm"), musicBtn = $("#musicBtn");
+function setMusicUI(on){ musicBtn.textContent = on ? "♪ Music on" : "♪ Music off"; musicBtn.setAttribute("aria-pressed", on); }
+function startMusic(){
+  bgm.volume = 0.35;
+  const pr = bgm.play();
+  if(pr && pr.then) pr.then(() => { musicBtn.hidden = false; setMusicUI(true); })
+    .catch(err => { if(err && err.name !== "NotSupportedError"){ musicBtn.hidden = false; setMusicUI(false); } });
+}
+musicBtn.addEventListener("click", () => {
+  if(bgm.paused){ bgm.play().then(() => setMusicUI(true)).catch(() => {}); }
+  else { bgm.pause(); setMusicUI(false); }
+});
+if(MUSIC_CREDIT){ const c = $("#credit"); c.textContent = MUSIC_CREDIT; c.hidden = false; }
+
+/* reviews */
+const rl = $("#reviewList");
+if(!REVIEWS.length){
+  rl.innerHTML = '<div class="card review"><h4>No reviews yet</h4><p>Worked with me? Message me on Discord and I will add your review here.</p></div>';
+}else{
+  REVIEWS.forEach(r => {
+    const c = document.createElement("div"); c.className = "card review";
+    const h = document.createElement("h4"); h.textContent = r.name;
+    const t = document.createElement("p"); t.textContent = r.text;
+    c.append(h, t); rl.appendChild(c);
+  });
+}
 </script>
 </body>
 </html>
