@@ -118,7 +118,55 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:2rem}
 #toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,2rem);background:var(--text);color:#0a1020;padding:.6rem 1.1rem;border-radius:999px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:20}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @media (max-width:560px){.avail dl{grid-template-columns:1fr;gap:.2rem}.avail dd{margin-bottom:.6rem}.tabs button{font-size:.78rem;padding:.55rem .15rem}.ticket dl{grid-template-columns:1fr}.ticket dt{margin-top:.4rem}.stats{grid-template-columns:repeat(2,1fr)}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* cartão: brilho que segue o rato + subida ao passar */
+.card{position:relative;transition:transform .2s,border-color .2s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(124,196,255,.11),transparent 70%)}
+@media (hover:hover){
+  .card:hover::before{opacity:1}
+  .game:hover,.mini:hover{transform:translateY(-3px);border-color:#34507a}
+}
+.btn:active{transform:scale(.97)}
+
+/* fundo com brilho que se move devagar */
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(600px 420px at 80% 18%,rgba(124,196,255,.07),transparent 70%),radial-gradient(520px 420px at 12% 88%,rgba(94,234,212,.05),transparent 70%)}
+.avatar{animation:ring 3.4s ease-out infinite}
+
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes tabIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:translate3d(-2%,-1%,0)}to{transform:translate3d(2%,2%,0)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(124,196,255,.35)}70%{box-shadow:0 0 0 14px rgba(124,196,255,0)}100%{box-shadow:0 0 0 0 rgba(124,196,255,0)}}
+@keyframes hint{0%,100%{opacity:.4}50%{opacity:1}}
+
+@media (prefers-reduced-motion:no-preference){
+  body::before{animation:drift 40s ease-in-out infinite alternate}
+  #intro h1{animation:pop .9s cubic-bezier(.2,.8,.2,1) both}
+  #intro p{animation:hint 2.4s ease-in-out infinite}
+  .hero>*{opacity:0;transform:translateY(16px)}
+  body.entered .hero>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*80ms)}
+  .hero>:nth-child(2){--i:1}.hero>:nth-child(3){--i:2}.hero>:nth-child(4){--i:3}.hero>:nth-child(5){--i:4}.hero>:nth-child(6){--i:5}
+  section:not([hidden]){animation:tabIn .4s ease both}
+  dialog[open]{animation:pop .25s ease both}
+}
+
+/* formulário (pedir um teste) */
+dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:0;width:min(520px,calc(100vw - 2rem));max-height:calc(100vh - 2rem);overflow:auto}
+dialog::backdrop{background:rgba(5,9,18,.72);backdrop-filter:blur(3px)}
+.dlg-in{padding:1.4rem}
+.dlg-in h3{font-size:1.5rem;margin:0 0 .3rem}
+.dlg-sub,.dlg-note{color:var(--mute);margin:0 0 1rem;font-size:.95rem}
+.dlg-note{margin:.8rem 0 0;font-size:.85rem}
+#reqForm label{display:block;color:var(--mute);font-size:.85rem;margin-bottom:.8rem}
+#reqForm input:not([type=checkbox]),#reqForm textarea{display:block;width:100%;margin-top:.3rem;background:var(--deep);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.6rem .75rem;font:inherit;font-size:.95rem}
+#reqForm textarea{resize:vertical}
+#reqForm input:focus,#reqForm textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+#reqForm fieldset{border:0;padding:0;margin:0 0 .8rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+#reqForm legend{color:var(--mute);font-size:.85rem;padding:0;margin-bottom:.3rem;width:100%}
+#reqForm .chk{display:inline-flex;align-items:center;gap:.4rem;margin:0;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;color:var(--text);font-size:.9rem;cursor:pointer}
+#reqForm #rqPreview{color:var(--mute);font-size:.85rem;background:var(--bg)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -141,6 +189,7 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:2rem}
     <p>I test Roblox games on PC, mobile and console. I find bugs before players do and write reports your team can reproduce on the first try.</p>
     <div class="row">
       <button class="btn main" id="msgBtn">Message me</button>
+      <button class="btn" id="reqBtn">Request a test</button>
       <button class="btn" id="robloxBtn">My Roblox</button>
       <button class="btn" data-go="games">See games</button>
     </div>
@@ -209,6 +258,7 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:2rem}
     <div class="card contact">
       <div class="who"><strong>Zez</strong><br><span>zez1314 on Discord</span></div>
       <button class="btn main" id="msgBtn2">Message me on Discord</button>
+      <button class="btn" id="reqBtn2">Request a test</button>
       <button class="btn" id="robloxBtn2">My Roblox</button>
     </div>
     <p class="note">On Discord, tap Message on my profile to open our DMs.</p>
@@ -236,6 +286,31 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:2rem}
 
   <footer>© 2026 Zez<p class="credit" id="credit" hidden></p></footer>
 </main>
+<dialog id="reqDlg" aria-labelledby="reqTitle">
+  <div class="dlg-in">
+    <h3 id="reqTitle">Request a test</h3>
+    <p class="dlg-sub">Fill this in and I get a ready-made message to send me on Discord.</p>
+    <form id="reqForm" autocomplete="off">
+      <label>Game name *<input id="rq_game" required maxlength="80" placeholder="Name of your game"></label>
+      <label>Roblox link<input id="rq_link" type="url" maxlength="200" placeholder="https://www.roblox.com/games/..."></label>
+      <fieldset>
+        <legend>Platforms to test</legend>
+        <label class="chk"><input type="checkbox" name="plat" value="PC"> PC</label>
+        <label class="chk"><input type="checkbox" name="plat" value="Mobile"> Mobile</label>
+        <label class="chk"><input type="checkbox" name="plat" value="Console"> Console</label>
+      </fieldset>
+      <label>What should I test?<textarea id="rq_what" rows="3" maxlength="500" placeholder="New update, a feature, bugs in the shop..."></textarea></label>
+      <label>Deadline (optional)<input id="rq_deadline" maxlength="60" placeholder="e.g. before Friday"></label>
+      <label>Your name or Discord<input id="rq_name" maxlength="60" placeholder="So I know who is asking"></label>
+      <label>Message preview<textarea id="rqPreview" rows="6" readonly></textarea></label>
+      <div class="row left">
+        <button type="submit" class="btn main">Copy &amp; open Discord</button>
+        <button type="button" class="btn" id="rqCancel">Cancel</button>
+      </div>
+      <p class="dlg-note">The message is copied. On Discord, paste it in our DM and send.</p>
+    </form>
+  </div>
+</dialog>
 <div id="toast" role="status"></div>
 <audio id="bgm" loop preload="auto">
   <source src="music.mp3" type="audio/mpeg">
@@ -283,7 +358,7 @@ const $ = s => document.querySelector(s);
 const toast = msg => { const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast.id); toast.id=setTimeout(()=>t.classList.remove("show"),2600); };
 
 const intro = $("#intro");
-const enter = () => { intro.classList.add("gone"); startMusic(); };
+const enter = () => { intro.classList.add("gone"); document.body.classList.add("entered"); startMusic(); };
 intro.addEventListener("click", enter);
 intro.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" ") enter(); });
 
@@ -464,6 +539,51 @@ ALSO_TESTED.forEach(g => {
   if(g.url){ const b = linkBtn("Play on Roblox", g.url, "light"); b.style.alignSelf = "flex-start"; c.appendChild(b); }
   al.appendChild(c);
 });
+/* formulário: pedir um teste */
+const dlg = $("#reqDlg"), rf = $("#reqForm"), pv = $("#rqPreview");
+function buildReq(){
+  const v = id => $("#" + id).value.trim();
+  const plats = [...rf.querySelectorAll("input[name=plat]:checked")].map(i => i.value);
+  const L = ["Hi Zez! I'd like to request a game test.", ""];
+  if(v("rq_game")) L.push("Game: " + v("rq_game"));
+  if(v("rq_link")) L.push("Link: " + v("rq_link"));
+  if(plats.length) L.push("Platforms: " + plats.join(", "));
+  if(v("rq_what")) L.push("What to test: " + v("rq_what"));
+  if(v("rq_deadline")) L.push("Deadline: " + v("rq_deadline"));
+  if(v("rq_name")) L.push("From: " + v("rq_name"));
+  return L.join("\n");
+}
+const refreshReq = () => { pv.value = buildReq(); };
+rf.addEventListener("input", refreshReq);
+rf.addEventListener("change", refreshReq);
+["#reqBtn","#reqBtn2"].forEach(s => $(s).addEventListener("click", () => { refreshReq(); dlg.showModal(); }));
+$("#rqCancel").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if(e.target === dlg) dlg.close(); });
+function fallbackCopy(msg){
+  pv.value = msg; pv.select();
+  let ok = false; try{ ok = document.execCommand("copy"); }catch(e){}
+  toast(ok ? "Copied! Paste it in our Discord DM" : "Select the message and copy it");
+}
+rf.addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = buildReq();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(msg).then(() => toast("Copied! Paste it in our Discord DM"), () => fallbackCopy(msg));
+  } else { fallbackCopy(msg); }
+  if(DISCORD_USER_ID) window.open("https://discord.com/users/" + DISCORD_USER_ID, "_blank", "noopener");
+  dlg.close();
+});
+
+/* brilho que segue o rato nos cartões */
+if(window.matchMedia("(hover:hover)").matches){
+  document.addEventListener("pointermove", e => {
+    const c = e.target.closest ? e.target.closest(".card") : null;
+    if(!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    c.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+}
 </script>
 </body>
 </html>
