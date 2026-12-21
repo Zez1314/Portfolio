@@ -166,7 +166,6 @@ dialog::backdrop{background:rgba(5,9,18,.72);backdrop-filter:blur(3px)}
 #reqForm legend{color:var(--mute);font-size:.85rem;padding:0;margin-bottom:.3rem;width:100%}
 #reqForm .chk{display:inline-flex;align-items:center;gap:.4rem;margin:0;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;color:var(--text);font-size:.9rem;cursor:pointer}
 #reqForm #rqPreview{color:var(--mute);font-size:.85rem;background:var(--bg)}
-#reqForm .hint{display:block;margin-top:.35rem;font-size:.78rem;line-height:1.4;opacity:.85}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -294,6 +293,7 @@ dialog::backdrop{background:rgba(5,9,18,.72);backdrop-filter:blur(3px)}
     <form id="reqForm" autocomplete="off">
       <label>Game name *<input id="rq_game" required maxlength="80" placeholder="Name of your game"></label>
       <label>Roblox link<input id="rq_link" type="url" maxlength="200" placeholder="https://www.roblox.com/games/..."></label>
+      <label>Game's Discord server link (optional)<input id="rq_discord" type="url" maxlength="200" placeholder="https://discord.gg/..."></label>
       <fieldset>
         <legend>Platforms to test</legend>
         <label class="chk"><input type="checkbox" name="plat" value="PC"> PC</label>
@@ -302,8 +302,6 @@ dialog::backdrop{background:rgba(5,9,18,.72);backdrop-filter:blur(3px)}
       </fieldset>
       <label>What should I test?<textarea id="rq_what" rows="3" maxlength="500" placeholder="New update, a feature, bugs in the shop..."></textarea></label>
       <label>Deadline (optional)<input id="rq_deadline" maxlength="60" placeholder="e.g. before Friday"></label>
-      <label>Your Discord username *<input id="rq_name" required maxlength="40" placeholder="e.g. zez1314"></label>
-      <label>Your Discord ID<input id="rq_id" inputmode="numeric" pattern="[0-9]{17,20}" maxlength="20" placeholder="e.g. 1430646897651093526" title="Your Discord ID is a number with 17 to 20 digits"><span class="hint">Optional, but it helps me find you. On Discord: Settings, Advanced, turn on Developer Mode. Then right-click your name and choose Copy User ID.</span></label>
       <label>Message preview<textarea id="rqPreview" rows="6" readonly></textarea></label>
       <div class="row left">
         <button type="submit" class="btn main">Copy &amp; open Discord</button>
@@ -549,11 +547,11 @@ function buildReq(){
   const L = ["Hi Zez! I'd like to request a game test.", ""];
   if(v("rq_game")) L.push("Game: " + v("rq_game"));
   if(v("rq_link")) L.push("Link: " + v("rq_link"));
+  if(v("rq_discord")) L.push("Discord server: " + v("rq_discord"));
   if(plats.length) L.push("Platforms: " + plats.join(", "));
   if(v("rq_what")) L.push("What to test: " + v("rq_what"));
   if(v("rq_deadline")) L.push("Deadline: " + v("rq_deadline"));
-  if(v("rq_name")) L.push("Discord: " + v("rq_name"));
-  if(v("rq_id")) L.push("Discord ID: " + v("rq_id"));
+  
   return L.join("\n");
 }
 const refreshReq = () => { pv.value = buildReq(); };
