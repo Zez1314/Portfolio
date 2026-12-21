@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zez · Game Tester</title>
+<meta name="description" content="Zez, Roblox game tester on PC, mobile and console. Games tested, bug reports and how to contact me.">
+<meta name="theme-color" content="#7cc4ff">
+<link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABKklEQVR42qWSv0tCURiGn+8kktfl0iJkoEM/uNJdRKixptqyhsjFov+iKXKK/oUgsikMwrmGHBoapMW6iUJLFESzCJL3NEVXvEpe3/Hwvs93znk/iUwllsWlCDLPSNIN3ZW8GGaiDrJAAGmoi2EmXUAIJh3yhq3VLOmNfZSa8HW7bpfH8hkvlfLvkYS8BnstR2zWHjrSXt/xAugBVE4LWCtZxHOD2JxNPJUBoNNucV886QGKYSb1oGnxVIbNo3PCkSiddovrwz0+nGqPR40THgj4b9gXMEq47w+mrTRbhQvCkSgA706Vz2btr3T3G+euzNer4w/YPr5kZnFpaI1vtQeuDnL+NT7dlAhPRhGlBiySy/Ntqe8JY62yAt0ksHRDaSV50I0gYa1k9wc53XIIuNZTSQAAAABJRU5ErkJggg==">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACJUlEQVR42sWXzWsTQRiHn9lNYnbTJaUqpTHBFMUiflAPioIW0WsKgvQgxd4E/wOp9CgVr4J6LhZzEEFIPYkiVvHr0IIWqUSpuoJBWkljsm0+djyIt2yS3WSb5/qy8/yWeZl3RgAQj2taQb0iBOMgBgEVf6iB/CIl9yyjdgPTtAQDA7pe2vYEwXG2EsmrklE9q2rq9ikhxDhbjSAR2BQ1ofcms8AeukNWAZJ0j0HFx4ZrBTXQqLrrwFH2nz6HGgp5a/lymY/PHvJj6Z1zK+i9SVmvED94jLHpNEJR2mt22+b+5AXMpbd1646rD51KtS0HEIrCvpGUY93RUFj92bGNLq7m3AdYzMzwbfFl2/Jc9j0LmRn3PfAfLdpHMKw71sM9UUav3iHan6grfzB1kY0/ecfvA83+wMqvYeXXnOWTtz3LG25BM8I9Uc5fu0v/3kOe5Z4DdEruKUAn5a4DdFruKoAf8pYD+CVvKYCf8qbnQCN5PvedxzcnCUUMQhHDYRpuUvz9q/GscDoJQ1qEsevpunI3fF14QWb6MmWr6G4LhlMTbcsBdh85yXBqwn0PGDtjHZuGxo6Y+wDLz+eQtt3+7du2WZ6f8zYNE4dPMDQyihoMepJXNiw+zT/C/PDG+zj2G+Xfc6lr1BRgpYsBVhQp5Wy37FLKWUE8rumFwNMuPE5fl4zqGZX19WqlT0sHKmpNCGIgou3clJpQBflZSm5ZRu0Spmn9Ba8F5paZTaptAAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" sizes="48x48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAC3klEQVR42tWZPUwTUQDH/+/1w2sLpUfiQoBSFwdtDJUENeFDdNLJxRjjYmAzIpo4SZREZVCjUeOkbA7ESIiDTCR8JQoR1IiDE620Lg79OEvvaK/3nJow0Su8e737T5e8l8vv9/K+H8GOBORDUYMZNwlwGkAbABfskTKAJAPmKKHPtjIb65UCUvnwhzpGAYzZCHo3mbFCNvEAFVh/qH0UIPcBUNg/FMCAR2rSS1puiQTktiOMub4DcMNZKRNSPuZyS/I4AemC80IZiIcSkDNwaAjIWQqgHc5NO3XArLNbXBQOT00zj9QYQqSrH75gsyUwqpJG/MsctHyOv0Ckqx/nbj/HgUDQ0hbdziuYeXID8dV5cwPZH+pg1Sr5gjIG3yzC628Q0i2KhTwmhnqhKhlTq1rVdMT6hMEDgNffgHCs1/SyXL2fST7hg9Mr+fkJpNaXwQxDGDwzDKR+rvATyPyJY3nyhTCBlXevkE5t8BvElYQ7e3C45zykoFzrko9wrAdur1S17ur0ayxOjJv/dy0Ce03f4B0cvzDEHd50F7IrvOUCVsNbKiAC3jIBUfCWCIiE5y4gGp6rQD3guQnUC56LQD3h9y1Qb/h9CdgBfs8CdoHfk4Cd4GvejZqF14safn9dAkNtG11VyeDX/Ackf3zmL3Dqyi2cuHRdyIHm09unWJ58ya8LyS0RdF+8JuxEdvLyCOSWCD+B1mg3CBV3iUcoRWu0m5+AXtwWfiuhFzV+Aom1BRTVvDD4YiGPxNoCPwFVSWPm0TBK6pb18OoWPj4eNnUrV/M0GpAPIhzrhdTQZAm8qqQRX52H9i9rr1sJW63EdhTQHcyvUwApBwskKQObdSo9A5slAbn1KGPub3DeQ7dOiN7pKmnKX4/UZABkwGHtf7eQTU65AKCk5ZY8UrAMkD4HzExlwLhXyG4+BHa8EZe03KLX1zzNwLwEaAbQaCOZMoBNBkxRQq8Wson3lYL/Argop/ikeuoAAAAASUVORK5CYII=">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zez">
+<meta property="og:title" content="Zez · Roblox Game Tester">
+<meta property="og:description" content="Bug reports and game testing on PC, mobile and console. See the games I test, my availability, and request a test.">
+<meta property="og:url" content="https://zez-portfolio-tester.vercel.app/">
+<meta property="og:image" content="https://zez-portfolio-tester.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zez, Roblox game tester">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a1020; --card:#111b30; --deep:#0c1425; --line:#22324f; --chip:#19263f;
+  --text:#eaf1ff; --mute:#9fb0cc; --accent:#7cc4ff; --accent-ink:#06121f; --live:#5eead4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 520px at 12% -10%,#16294d 0,transparent 60%),var(--bg);color:var(--text);font-family:Outfit,system-ui,sans-serif;line-height:1.55;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+#intro{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;text-align:center;cursor:pointer;z-index:10;transition:opacity .5s}
+#intro.gone{opacity:0;pointer-events:none}
+#intro h1{font-size:clamp(3.5rem,14vw,8rem);font-weight:800;margin:0;letter-spacing:-.03em;line-height:1}
+#intro p{color:var(--mute);margin:1rem 0 0}
+
+main{max-width:960px;margin:0 auto;padding:4rem 1.25rem 3rem}
+.hero{text-align:center;padding:2rem 0 2.5rem}
+.lang-switch{display:flex;justify-content:flex-end;align-items:center;gap:.5rem;margin:0 0 1rem}
+.lang-switch label{color:var(--mute);font-size:.9rem}
+.lang-switch select{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:.5rem .8rem;font:inherit}
+.profile-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.75rem;margin:0 0 2rem}
+.profile-stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;min-height:88px}
+.profile-stat strong{display:block;font-size:1.45rem;line-height:1.25}
+.profile-stat span{display:block;color:var(--mute);font-size:.82rem;margin-top:.25rem}
+.hero h2{font-size:clamp(2rem,6vw,3.2rem);margin:0 0 .5rem;font-weight:800;letter-spacing:-.02em}
+.hero p{max-width:34rem;margin:0 auto 1.2rem;color:var(--mute)}
+.avatar{position:relative;width:88px;height:88px;border-radius:50%;margin:0 auto 1rem;background:var(--chip);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center;font-size:2.2rem;font-weight:800;color:var(--mute)}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hero .name{font-size:clamp(3rem,10vw,4.6rem);line-height:1;font-weight:800;letter-spacing:-.03em;margin:0 0 .5rem}
+.hero .handle{color:var(--mute);margin:0 auto 1rem}
+.hero .row.tags{margin-bottom:1.2rem}
+[hidden]{display:none!important}
+.music{position:fixed;right:1rem;bottom:1rem;z-index:15;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.stack{display:grid;gap:1rem}
+.sub{margin-top:2.5rem}
+.also{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),290px));justify-content:center;gap:1rem}
+.mini{display:flex;flex-direction:column;gap:.5rem;padding:1rem 1.2rem}
+.mini h4{margin:0;font-size:1.05rem;letter-spacing:.015em}
+.mini p{margin:0;color:var(--mute);font-size:.95rem}
+.avail dl{margin:0;display:grid;grid-template-columns:7rem 1fr;gap:.7rem 1rem}
+.avail dt{color:var(--mute)}
+.avail dd{margin:0}
+.review h4{margin:0 0 .3rem;font-size:1.15rem}
+.review p{margin:0;color:var(--mute)}
+.credit{margin:.4rem 0 0;font-size:.8rem}
+.row{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+.row.left{justify-content:flex-start}
+
+.btn{display:inline-block;border:1px solid var(--line);background:var(--card);padding:.6rem 1.2rem;border-radius:999px;font-weight:600;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px);background:#18263f}
+.btn.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.main:hover{background:#a3d6ff}
+.btn.light{background:var(--text);color:#0a1020;border-color:var(--text)}
+.btn.light:hover{background:#fff}
+.btn.small{padding:.4rem .9rem;font-size:.9rem}
+
+.tabs{display:flex;gap:.25rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.3rem;margin:0 0 2rem}
+.tabs button{flex:1;border:0;background:none;padding:.6rem .5rem;border-radius:999px;font-weight:600;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--accent);color:var(--accent-ink)}
+section[hidden]{display:none}
+h3{font-size:1.8rem;margin:0 0 1rem;letter-spacing:-.01em}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem}
+.tag{display:inline-block;border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:.1rem .7rem;font-size:.85rem;font-weight:600}
+
+/* cartão de jogo: quadrado */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),290px));justify-content:center;gap:1rem}
+.game{position:relative;aspect-ratio:1/1;display:flex;flex-direction:column;gap:.75rem;padding:1.1rem}
+.head{display:flex;gap:.8rem;align-items:center;height:80px}
+.thumb{width:64px;height:64px;flex:none;border-radius:14px;background:var(--chip);border:1px solid var(--line);display:grid;place-items:center;font-size:1.8rem;font-weight:600;color:var(--mute);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.titles{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:.4rem}
+.game h4{margin:0;font-size:1.1rem;line-height:1.2;letter-spacing:.015em}
+.lines{display:flex;flex-direction:column;gap:.2rem}
+.line{margin:0;font-size:.95rem;color:var(--mute)}
+.line.members{color:var(--accent);font-weight:600}
+.line.playing{color:var(--live);font-weight:600}
+.game .actions{margin-top:auto;gap:.4rem}
+.game .btn.small{padding:.35rem .75rem;font-size:.85rem}
+.details{display:none;position:absolute;inset:0;background:var(--card);border-radius:16px;padding:.9rem;flex-direction:column;gap:.6rem;z-index:2}
+.game.open .details{display:flex}
+.details .btn{align-self:flex-start}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;flex:1}
+.stat{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:.35rem .7rem;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
+.stat b{display:block;font-size:1.05rem}
+.stat span{color:var(--mute);font-size:.8rem}
+.toolbar{margin:-.4rem 0 1rem}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.skills h4{margin:0 0 .3rem}
+.skills p{margin:0;color:var(--mute)}
+
+.ticket{display:grid;gap:.9rem}
+.ticket dl{margin:0;display:grid;grid-template-columns:9rem 1fr;gap:.5rem 1rem}
+.ticket dt{color:var(--mute)}
+.ticket dd{margin:0}
+.sev{display:flex;gap:.4rem;flex-wrap:wrap}
+.sev button{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:.15rem .8rem;font-size:.9rem}
+.sev button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+ol.steps{margin:0;padding-left:1.2rem}
+.note{color:var(--mute);font-size:.9rem;margin-top:.8rem}
+
+.contact{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.contact .who{flex:1;min-width:10rem}
+.contact strong{font-size:1.2rem}
+.contact span{color:var(--mute)}
+
+.can{margin-top:2.5rem;text-align:center}
+.can h3{font-size:1.15rem;margin:0 0 .8rem}
+.can .row span{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:.35rem .9rem;font-weight:600;font-size:.9rem}
+
+footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:2rem}
+#toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,2rem);background:var(--text);color:#0a1020;padding:.6rem 1.1rem;border-radius:999px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:560px){.avail dl{grid-template-columns:1fr;gap:.2rem}.avail dd{margin-bottom:.6rem}.tabs button{font-size:.78rem;padding:.55rem .15rem}.ticket dl{grid-template-columns:1fr}.ticket dt{margin-top:.4rem}.stats{grid-template-columns:repeat(2,1fr)}}
+/* cartão: brilho que segue o rato + subida ao passar */
+.card{position:relative;transition:transform .2s,border-color .2s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(124,196,255,.11),transparent 70%)}
+@media (hover:hover){
+  .card:hover::before{opacity:1}
+  .game:hover,.mini:hover{transform:translateY(-3px);border-color:#34507a}
+}
+.btn:active{transform:scale(.97)}
+
+/* fundo com brilho que se move devagar */
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(600px 420px at 80% 18%,rgba(124,196,255,.07),transparent 70%),radial-gradient(520px 420px at 12% 88%,rgba(94,234,212,.05),transparent 70%)}
+.avatar{animation:ring 3.4s ease-out infinite}
+
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes tabIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:translate3d(-2%,-1%,0)}to{transform:translate3d(2%,2%,0)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(124,196,255,.35)}70%{box-shadow:0 0 0 14px rgba(124,196,255,0)}100%{box-shadow:0 0 0 0 rgba(124,196,255,0)}}
+@keyframes hint{0%,100%{opacity:.4}50%{opacity:1}}
+
+@media (prefers-reduced-motion:no-preference){
+  body::before{animation:drift 40s ease-in-out infinite alternate}
+  #intro h1{animation:pop .9s cubic-bezier(.2,.8,.2,1) both}
+  #intro p{animation:hint 2.4s ease-in-out infinite}
+  .hero>*{opacity:0;transform:translateY(16px)}
+  body.entered .hero>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*80ms)}
+  .hero>:nth-child(2){--i:1}.hero>:nth-child(3){--i:2}.hero>:nth-child(4){--i:3}.hero>:nth-child(5){--i:4}.hero>:nth-child(6){--i:5}
+  section:not([hidden]){animation:tabIn .4s ease both}
+  dialog[open]{animation:pop .25s ease both}
+}
+
+/* formulário (pedir um teste) */
+dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:0;width:min(520px,calc(100vw - 2rem));max-height:calc(100vh - 2rem);overflow:auto}
+dialog::backdrop{background:rgba(5,9,18,.72);backdrop-filter:blur(3px)}
+.dlg-in{padding:1.4rem}
+.dlg-in h3{font-size:1.5rem;margin:0 0 .3rem}
+.dlg-sub,.dlg-note{color:var(--mute);margin:0 0 1rem;font-size:.95rem}
+.dlg-note{margin:.8rem 0 0;font-size:.85rem}
+#reqForm label{display:block;color:var(--mute);font-size:.85rem;margin-bottom:.8rem}
+#reqForm input:not([type=checkbox]),#reqForm textarea{display:block;width:100%;margin-top:.3rem;background:var(--deep);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.6rem .75rem;font:inherit;font-size:.95rem}
+#reqForm textarea{resize:vertical}
+#reqForm input:focus,#reqForm textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+#reqForm fieldset{border:0;padding:0;margin:0 0 .8rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+#reqForm legend{color:var(--mute);font-size:.85rem;padding:0;margin-bottom:.3rem;width:100%}
+#reqForm .chk{display:inline-flex;align-items:center;gap:.4rem;margin:0;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;color:var(--text);font-size:.9rem;cursor:pointer}
+#reqForm #rqPreview{color:var(--mute);font-size:.85rem;background:var(--bg)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div id="intro" role="button" tabindex="0" aria-label="Enter the portfolio">
+  <div>
+    <h1>Zez</h1>
+    <p>click anywhere to enter ♪</p>
+  </div>
+</div>
+
+<main>
+  <div class="lang-switch"><label for="languageSelect">Language</label><select id="languageSelect" aria-label="Choose language"><option value="en">🇬🇧 English</option><option value="pt">🇵🇹 Português</option><option value="es">🇪🇸 Español</option><option value="fr">🇫🇷 Français</option><option value="de">🇩🇪 Deutsch</option></select></div>
+  <header class="hero">
+    <div class="avatar"><span>Z</span><img src="avatar.png" alt="Zez" onerror="this.remove()"></div>
+    <h2 class="name">Zez</h2>
+    <p class="handle">@zez1314 · Roblox game tester</p>
+    <div class="row tags">
+      <span class="tag">PC</span><span class="tag">Mobile</span><span class="tag">Console</span>
+    </div>
+    <p>I test Roblox games on PC, mobile and console. I find bugs before players do and write reports your team can reproduce on the first try.</p>
+    <div class="row">
+      <button class="btn main" id="msgBtn">Message me</button>
+      <button class="btn" id="reqBtn">Request a test</button>
+      <button class="btn" id="robloxBtn">My Roblox</button>
+      <button class="btn" data-go="games">See games</button>
+    </div>
+  </header>
+
+  <section class="profile-stats" aria-label="Profile statistics">
+    <div class="profile-stat"><strong id="metricPeakGames">4</strong><span data-stat-label="peakGames">Games with 15K+ peak CCU</span></div>
+    <div class="profile-stat"><strong id="metricMembers">—</strong><span data-stat-label="members">Total Discord members</span></div>
+    <div class="profile-stat"><strong id="metricOnline">—</strong><span data-stat-label="online">Online in Discord</span></div>
+    <div class="profile-stat"><strong id="metricPlaying">—</strong><span data-stat-label="playing">Playing now, all games</span></div>
+    <div class="profile-stat"><strong id="metricVisits">—</strong><span data-stat-label="visits">Total game visits</span></div>
+    <div class="profile-stat"><strong id="metricFavorites">—</strong><span data-stat-label="favorites">Total game favorites</span></div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" aria-selected="true" data-tab="games">Games</button>
+    <button role="tab" aria-selected="false" data-tab="skills">Skills</button>
+    <button role="tab" aria-selected="false" data-tab="bugs">Bug report</button>
+    <button role="tab" aria-selected="false" data-tab="reviews">Reviews</button>
+    <button role="tab" aria-selected="false" data-tab="contact">Contact</button>
+  </nav>
+
+  <section id="games">
+    <h3>Games I test</h3>
+    <div class="toolbar"><button class="btn small" id="expandAll">Expand all</button></div>
+    <div class="grid" id="gameGrid"></div>
+
+    <h3 class="sub">Also tested</h3>
+    <div class="also" id="alsoList"></div>
+  </section>
+
+  <section id="skills" hidden>
+    <h3>Skills</h3>
+    <div class="skills">
+      <div class="card"><h4>Finding bugs</h4><p>I try the normal path first, then the strange one: spamming buttons, rejoining mid-action, switching devices.</p></div>
+      <div class="card"><h4>Clear reports</h4><p>Every report has steps, expected result, actual result and proof, so a developer can reproduce it fast.</p></div>
+      <div class="card"><h4>Devices I test on</h4><p>Bugs often show up on only one device, so I check each game on all kinds of hardware:</p>
+        <div class="row left" style="margin-top:.8rem"><span class="tag">PlayStation 5</span><span class="tag">Gaming PC</span><span class="tag">Laptop</span><span class="tag">iPad</span><span class="tag">Phone</span></div></div>
+      <div class="card"><h4>Retesting fixes</h4><p>I check that a fix works and that nothing next to it broke.</p></div>
+    </div>
+  </section>
+
+  <section id="bugs" hidden>
+    <h3>Example bug report</h3>
+    <article class="card ticket">
+      <dl>
+        <dt>Title</dt><dd>Pet disappears after rejoining the server</dd>
+        <dt>Game</dt><dd>Example game</dd>
+        <dt>Severity</dt>
+        <dd><div class="sev" id="sev">
+          <button aria-pressed="false">Minor</button>
+          <button aria-pressed="true">Major</button>
+          <button aria-pressed="false">Critical</button>
+        </div></dd>
+        <dt>Steps</dt>
+        <dd><ol class="steps">
+          <li>Equip a pet from the inventory.</li>
+          <li>Leave the game and rejoin the same server.</li>
+          <li>Open the inventory.</li>
+        </ol></dd>
+        <dt>Expected</dt><dd>The pet is still equipped.</dd>
+        <dt>Actual</dt><dd>The pet is gone from the inventory.</dd>
+        <dt>Device</dt><dd>PC, Roblox app</dd>
+      </dl>
+      <p class="note">This is a made-up example to show how I write reports. Real ones come with a screenshot or video.</p>
+    </article>
+  </section>
+
+  <section id="reviews" hidden>
+    <h3>What people say</h3>
+    <div class="stack" id="reviewList"></div>
+  </section>
+
+  <section id="contact" hidden>
+    <h3>Message me</h3>
+    <div class="card contact">
+      <div class="who"><strong>Zez</strong><br><span>zez1314 on Discord</span></div>
+      <button class="btn main" id="msgBtn2">Message me on Discord</button>
+      <button class="btn" id="reqBtn2">Request a test</button>
+      <button class="btn" id="robloxBtn2">My Roblox</button>
+    </div>
+    <p class="note">On Discord, tap Message on my profile to open our DMs.</p>
+
+    <h3 class="sub">Availability</h3>
+    <div class="card avail">
+      <dl>
+        <dt>Days</dt><dd>Fridays, Saturdays and Sundays. Always on public holidays. Every day during summer, winter and Easter breaks.</dd>
+        <dt>Hours</dt><dd>09:30 to 23:30 Lisbon time (GMT+0, or GMT+1 in summer), with breaks for lunch and dinner</dd>
+        <dt>US Eastern</dt><dd>04:30 to 18:30 Eastern Time (ET)</dd>
+        <dt>Languages</dt><dd>Portuguese and English</dd>
+      </dl>
+    </div>
+  </section>
+
+  <div class="card can">
+    <h3>What I can do</h3>
+    <div class="row">
+      <span>Find and report bugs</span>
+      <span>Test on PC, mobile and console</span>
+      <span>Retest fixes after updates</span>
+      <span>Give feedback on gameplay and UI</span>
+    </div>
+  </div>
+
+  <footer>© 2026 Zez<p class="credit" id="credit" hidden></p></footer>
+</main>
+<dialog id="reqDlg" aria-labelledby="reqTitle">
+  <div class="dlg-in">
+    <h3 id="reqTitle">Request a test</h3>
+    <p class="dlg-sub">Fill this in and I get a ready-made message to send me on Discord.</p>
+    <form id="reqForm" autocomplete="off">
+      <label>Game name *<input id="rq_game" required maxlength="80" placeholder="Name of your game"></label>
+      <label>Roblox link<input id="rq_link" type="url" maxlength="200" placeholder="https://www.roblox.com/games/..."></label>
+      <label>Game's Discord server link (optional)<input id="rq_discord" type="url" maxlength="200" placeholder="https://discord.gg/..."></label>
+      <fieldset>
+        <legend>Platforms to test</legend>
+        <label class="chk"><input type="checkbox" name="plat" value="PC"> PC</label>
+        <label class="chk"><input type="checkbox" name="plat" value="Mobile"> Mobile</label>
+        <label class="chk"><input type="checkbox" name="plat" value="Console"> Console</label>
+      </fieldset>
+      <label>What should I test?<textarea id="rq_what" rows="3" maxlength="500" placeholder="New update, a feature, bugs in the shop..."></textarea></label>
+      <label>Deadline (optional)<input id="rq_deadline" maxlength="60" placeholder="e.g. before Friday"></label>
+      <label>Message preview<textarea id="rqPreview" rows="6" readonly></textarea></label>
+      <div class="row left">
+        <button type="submit" class="btn main">Copy &amp; open Discord</button>
+        <button type="button" class="btn" id="rqCancel">Cancel</button>
+      </div>
+      <p class="dlg-note">The message is copied. On Discord, paste it in our DM and send.</p>
+    </form>
+  </div>
+</dialog>
+<div id="toast" role="status"></div>
+<audio id="bgm" loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+  <source src="music.ogg" type="audio/ogg">
+</audio>
+<button class="btn small music" id="musicBtn" aria-pressed="false" hidden>♪ Music on</button>
+
+<script>
+/* ===== EDIT HERE ===== */
+const DISCORD_USER_ID = "1430646897651093526";
+const DISCORD_USERNAME = "zez1314";
+const ROBLOX_URL = "https://www.roblox.com/users/7221923064/profile";
+
+/* MÚSICA: põe o ficheiro music.mp3 (ou music.ogg) na mesma pasta do index.html.
+   Se a música precisar de crédito, escreve-o aqui entre as aspas. Se não precisar, deixa vazio. */
+const MUSIC_CREDIT = "";
+
+/* REVIEWS: quando alguém te der uma review, acrescenta uma linha como a de baixo
+   (sem as duas barras // no início). Cada linha acaba com uma vírgula. */
+/* ALSO TESTED: jogos mais pequenos. Para acrescentar um, copia uma linha e muda os dados.
+   Se tiveres o link do jogo no Roblox, escreve-o em url e aparece o botão "Play on Roblox". */
+const ALSO_TESTED = [
+  { name:"My Shiny Teeth", placeId:"103376279822921", peak:"15k+", url:"https://www.roblox.com/games/103376279822921/My-Shiny-Teeth" },
+  { name:"Split The Sea", placeId:"92173115378522", peak:"15k+", url:"https://www.roblox.com/games/92173115378522/Split-The-Sea" },
+  { name:"Crazy Skidlets", placeId:"130648302566429", peak:"1k+", url:"https://www.roblox.com/games/130648302566429/Crazy-Skidlets" }
+];
+
+const REVIEWS = [
+  // { name:"Nome da pessoa", text:"O que a pessoa disse." },
+];
+
+/* placeId = o número no link do jogo; invite = o código no fim do link do Discord;
+   peak = escreve tu à mão (o Roblox não dá este número). */
+const GAMES = [
+  { name:"Find The Anomaly", placeId:"104950695908342", invite:"w76yn6BZVx", peak:"20k+",
+    robloxUrl:"https://www.roblox.com/games/104950695908342/Find-The-Anomaly",
+    discordUrl:"https://discord.gg/w76yn6BZVx" },
+  { name:"Survive Deep In The Woods", placeId:"139020444733179", invite:"3BVBSDX6Ud", peak:"15k+",
+    robloxUrl:"https://www.roblox.com/games/139020444733179/Survive-Deep-in-the-Woods",
+    discordUrl:"https://discord.gg/3BVBSDX6Ud" }
+];
+/* ===================== */
+
+const $ = s => document.querySelector(s);
+const toast = msg => { const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast.id); toast.id=setTimeout(()=>t.classList.remove("show"),2600); };
+
+const LANGS = {
+ en: { language:"Language", message:"Message me", request:"Request a test", myRoblox:"My Roblox", seeGames:"See games", games:"Games", skills:"Skills", bugReport:"Bug report", reviews:"Reviews", contact:"Contact", gamesItest:"Games I test", alsoTested:"Also tested", expand:"Expand all", collapse:"Collapse all", details:"Details", hideDetails:"Hide details", joinDiscord:"Join Discord", playRoblox:"Play on Roblox", gameTester:"Game Tester", peakGames:"Games with 15K+ peak CCU", totalMembers:"Total Discord members", onlineDiscord:"Online in Discord", playingAll:"Playing now, all games", totalVisits:"Total game visits", totalFavorites:"Total game favorites", findingBugs:"Finding bugs", clearReports:"Clear reports", devices:"Devices I test on", retesting:"Retesting fixes", exampleBug:"Example bug report", title:"Title", game:"Game", severity:"Severity", steps:"Steps", expected:"Expected", actual:"Actual", device:"Device", minor:"Minor", major:"Major", critical:"Critical", whatPeopleSay:"What people say", messageMe:"Message me", messageDiscord:"Message me on Discord", onDiscord:"On Discord, tap Message on my profile to open our DMs.", availability:"Availability", days:"Days", hours:"Hours", eastern:"US Eastern", languages:"Languages", whatCanDo:"What I can do", findReport:"Find and report bugs", testDevices:"Test on PC, mobile and console", retestUpdates:"Retest fixes after updates", feedback:"Give feedback on gameplay and UI", requestTitle:"Request a test", requestSub:"Fill this in and I get a ready-made message to send me on Discord.", gameName:"Game name *", discordOptional:"Game's Discord server link (optional)", platforms:"Platforms to test", whatTest:"What should I test?", deadline:"Deadline (optional)", preview:"Message preview", copyOpen:"Copy & open Discord", cancel:"Cancel", copied:"Copied! Paste it in our Discord DM", enter:"click anywhere to enter ♪", introAlt:"Enter the portfolio", profileRole:"Roblox game tester", introText:"I test Roblox games on PC, mobile and console. I find bugs before players do and write reports your team can reproduce on the first try.", petTitle:"Pet disappears after rejoining the server", exampleGame:"Example game", equip:"Equip a pet from the inventory.", rejoin:"Leave the game and rejoin the same server.", openInventory:"Open the inventory.", petExpected:"The pet is still equipped.", petActual:"The pet is gone from the inventory.", exampleNote:"This is a made-up example to show how I write reports. Real ones come with a screenshot or video.", noReviews:"No reviews yet", reviewPrompt:"Worked with me? Message me on Discord and I will add your review here.", availabilityDays:"Fridays, Saturdays and Sundays. Always on public holidays. Every day during summer, winter and Easter breaks.", availabilityHours:"09:30 to 23:30 Lisbon time (GMT+0, or GMT+1 in summer), with breaks for lunch and dinner", availabilityET:"04:30 to 18:30 Eastern Time (ET)", availabilityLanguages:"Portuguese and English", copyNote:"The message is copied. On Discord, paste it in our DM and send.", musicOn:"♪ Music on", musicOff:"♪ Music off", members:"members", online:"online", playing:"playing now", peak:"peak CCU", visits:"Total visits", favorites:"Favorites", onlineNow:"Online now", discordMembers:"Discord members", toastCopied:"Discord username copied: ", myDiscord:"My Discord: ", robloxSoon:"Roblox link coming soon" },
+ pt: { language:"Idioma", message:"Enviar mensagem", request:"Pedir um teste", myRoblox:"O meu Roblox", seeGames:"Ver jogos", games:"Jogos", skills:"Competências", bugReport:"Relatório de bugs", reviews:"Avaliações", contact:"Contacto", gamesItest:"Jogos que testo", alsoTested:"Também testados", expand:"Expandir tudo", collapse:"Fechar tudo", details:"Detalhes", hideDetails:"Ocultar detalhes", joinDiscord:"Entrar no Discord", playRoblox:"Jogar no Roblox", gameTester:"Testador de jogos", peakGames:"Jogos com pico de 15 mil+ CCU", totalMembers:"Total de membros no Discord", onlineDiscord:"Online no Discord", playingAll:"A jogar agora, todos os jogos", totalVisits:"Total de visitas nos jogos", totalFavorites:"Total de favoritos nos jogos", findingBugs:"Encontrar bugs", clearReports:"Relatórios claros", devices:"Dispositivos onde testo", retesting:"Voltar a testar correções", exampleBug:"Exemplo de relatório de bug", title:"Título", game:"Jogo", severity:"Gravidade", steps:"Passos", expected:"Resultado esperado", actual:"Resultado obtido", device:"Dispositivo", minor:"Pequeno", major:"Importante", critical:"Crítico", whatPeopleSay:"O que dizem", messageMe:"Enviar mensagem", messageDiscord:"Enviar mensagem no Discord", onDiscord:"No Discord, carrega em Message no meu perfil para abrir as mensagens privadas.", availability:"Disponibilidade", days:"Dias", hours:"Horário", eastern:"Fuso horário dos EUA", languages:"Idiomas", whatCanDo:"O que posso fazer", findReport:"Encontrar e reportar bugs", testDevices:"Testar em PC, telemóvel e consola", retestUpdates:"Voltar a testar correções após atualizações", feedback:"Dar feedback sobre jogabilidade e interface", requestTitle:"Pedir um teste", requestSub:"Preenche isto para criar uma mensagem pronta a enviar-me no Discord.", gameName:"Nome do jogo *", discordOptional:"Link do Discord do jogo (opcional)", platforms:"Plataformas a testar", whatTest:"O que devo testar?", deadline:"Prazo (opcional)", preview:"Pré-visualização da mensagem", copyOpen:"Copiar e abrir o Discord", cancel:"Cancelar", copied:"Copiado! Cola a mensagem na nossa conversa do Discord", enter:"clica em qualquer lado para entrar ♪", introAlt:"Entrar no portefólio", profileRole:"Testador de jogos Roblox", introText:"Testo jogos Roblox em PC, telemóvel e consola. Encontro bugs antes dos jogadores e escrevo relatórios que a tua equipa consegue reproduzir à primeira.", petTitle:"O animal desaparece depois de voltar a entrar no servidor", exampleGame:"Jogo de exemplo", equip:"Equipa um animal do inventário.", rejoin:"Sai do jogo e volta a entrar no mesmo servidor.", openInventory:"Abre o inventário.", petExpected:"O animal continua equipado.", petActual:"O animal desapareceu do inventário.", exampleNote:"Este é um exemplo fictício para mostrar como escrevo relatórios. Os reais incluem uma captura de ecrã ou vídeo.", noReviews:"Ainda não há avaliações", reviewPrompt:"Já trabalhaste comigo? Envia-me mensagem no Discord e adiciono a tua avaliação aqui.", availabilityDays:"Sextas, sábados e domingos. Também nos feriados. Todos os dias durante as férias de verão, inverno e Páscoa.", availabilityHours:"09:30 às 23:30, hora de Lisboa (GMT+0 ou GMT+1 no verão), com pausas para almoço e jantar", availabilityET:"04:30 às 18:30, hora do leste dos EUA (ET)", availabilityLanguages:"Português e inglês", copyNote:"A mensagem foi copiada. Cola-a na nossa conversa do Discord e envia.", musicOn:"♪ Música ligada", musicOff:"♪ Música desligada", members:"membros", online:"online", playing:"a jogar agora", peak:"pico de CCU", visits:"Total de visitas", favorites:"Favoritos", onlineNow:"Online agora", discordMembers:"Membros do Discord", toastCopied:"Nome do Discord copiado: ", myDiscord:"O meu Discord: ", robloxSoon:"Link do Roblox em breve" },
+ es: { language:"Idioma", message:"Enviarme un mensaje", request:"Solicitar una prueba", myRoblox:"Mi Roblox", seeGames:"Ver juegos", games:"Juegos", skills:"Habilidades", bugReport:"Informe de errores", reviews:"Opiniones", contact:"Contacto", gamesItest:"Juegos que pruebo", alsoTested:"También probados", expand:"Expandir todo", collapse:"Contraer todo", details:"Detalles", hideDetails:"Ocultar detalles", joinDiscord:"Unirse a Discord", playRoblox:"Jugar en Roblox", gameTester:"Tester de juegos", peakGames:"Juegos con pico de 15 mil+ CCU", totalMembers:"Miembros totales de Discord", onlineDiscord:"Usuarios conectados en Discord", playingAll:"Jugando ahora, todos los juegos", totalVisits:"Visitas totales a los juegos", totalFavorites:"Favoritos totales de los juegos", findingBugs:"Encontrar errores", clearReports:"Informes claros", devices:"Dispositivos en los que pruebo", retesting:"Volver a probar las correcciones", exampleBug:"Ejemplo de informe de error", title:"Título", game:"Juego", severity:"Gravedad", steps:"Pasos", expected:"Resultado esperado", actual:"Resultado real", device:"Dispositivo", minor:"Leve", major:"Importante", critical:"Crítico", whatPeopleSay:"Lo que dicen", messageMe:"Enviarme un mensaje", messageDiscord:"Enviarme un mensaje por Discord", onDiscord:"En Discord, pulsa Message en mi perfil para abrir un mensaje privado.", availability:"Disponibilidad", days:"Días", hours:"Horario", eastern:"Hora del este de EE. UU.", languages:"Idiomas", whatCanDo:"Lo que puedo hacer", findReport:"Encontrar e informar de errores", testDevices:"Probar en PC, móvil y consola", retestUpdates:"Volver a probar correcciones tras las actualizaciones", feedback:"Dar opinión sobre la jugabilidad y la interfaz", requestTitle:"Solicitar una prueba", requestSub:"Rellena esto y crearé un mensaje listo para enviarme por Discord.", gameName:"Nombre del juego *", discordOptional:"Enlace al Discord del juego (opcional)", platforms:"Plataformas para probar", whatTest:"¿Qué debería probar?", deadline:"Fecha límite (opcional)", preview:"Vista previa del mensaje", copyOpen:"Copiar y abrir Discord", cancel:"Cancelar", copied:"¡Copiado! Pega el mensaje en nuestro chat de Discord", enter:"haz clic en cualquier lugar para entrar ♪", introAlt:"Entrar en el portafolio", profileRole:"Tester de juegos de Roblox", introText:"Pruebo juegos de Roblox en PC, móvil y consola. Encuentro errores antes que los jugadores y escribo informes que tu equipo puede reproducir a la primera.", petTitle:"La mascota desaparece al volver a entrar al servidor", exampleGame:"Juego de ejemplo", equip:"Equipa una mascota del inventario.", rejoin:"Sal del juego y vuelve a entrar al mismo servidor.", openInventory:"Abre el inventario.", petExpected:"La mascota sigue equipada.", petActual:"La mascota ha desaparecido del inventario.", exampleNote:"Este es un ejemplo inventado para mostrar cómo escribo informes. Los reales incluyen una captura o un vídeo.", noReviews:"Todavía no hay opiniones", reviewPrompt:"¿Has trabajado conmigo? Escríbeme por Discord y añadiré tu opinión aquí.", availabilityDays:"Viernes, sábados y domingos. También los festivos. Todos los días durante las vacaciones de verano, invierno y Semana Santa.", availabilityHours:"09:30 a 23:30, hora de Lisboa (GMT+0 o GMT+1 en verano), con pausas para comer y cenar", availabilityET:"04:30 a 18:30, hora del este (ET)", availabilityLanguages:"Portugués e inglés", copyNote:"El mensaje está copiado. Pégalo en nuestro chat de Discord y envíalo.", musicOn:"♪ Música activada", musicOff:"♪ Música desactivada", members:"miembros", online:"en línea", playing:"jugando ahora", peak:"pico de CCU", visits:"Visitas totales", favorites:"Favoritos", onlineNow:"En línea ahora", discordMembers:"Miembros de Discord", toastCopied:"Nombre de Discord copiado: ", myDiscord:"Mi Discord: ", robloxSoon:"Enlace de Roblox próximamente" },
+ fr: { language:"Langue", message:"M’envoyer un message", request:"Demander un test", myRoblox:"Mon Roblox", seeGames:"Voir les jeux", games:"Jeux", skills:"Compétences", bugReport:"Rapport de bugs", reviews:"Avis", contact:"Contact", gamesItest:"Jeux que je teste", alsoTested:"Également testés", expand:"Tout développer", collapse:"Tout réduire", details:"Détails", hideDetails:"Masquer les détails", joinDiscord:"Rejoindre Discord", playRoblox:"Jouer sur Roblox", gameTester:"Testeur de jeux", peakGames:"Jeux avec un pic de 15 k+ CCU", totalMembers:"Nombre total de membres Discord", onlineDiscord:"En ligne sur Discord", playingAll:"En train de jouer, tous les jeux", totalVisits:"Visites totales des jeux", totalFavorites:"Favoris totaux des jeux", findingBugs:"Trouver des bugs", clearReports:"Rapports clairs", devices:"Appareils utilisés pour les tests", retesting:"Retester les corrections", exampleBug:"Exemple de rapport de bug", title:"Titre", game:"Jeu", severity:"Gravité", steps:"Étapes", expected:"Résultat attendu", actual:"Résultat réel", device:"Appareil", minor:"Mineur", major:"Majeur", critical:"Critique", whatPeopleSay:"Ce qu’ils disent", messageMe:"M’envoyer un message", messageDiscord:"M’envoyer un message sur Discord", onDiscord:"Sur Discord, appuie sur Message sur mon profil pour ouvrir nos messages privés.", availability:"Disponibilité", days:"Jours", hours:"Horaires", eastern:"Heure de l’Est (États-Unis)", languages:"Langues", whatCanDo:"Ce que je peux faire", findReport:"Trouver et signaler des bugs", testDevices:"Tester sur PC, mobile et console", retestUpdates:"Retester les corrections après les mises à jour", feedback:"Donner un avis sur le gameplay et l’interface", requestTitle:"Demander un test", requestSub:"Remplis ce formulaire pour créer un message à m’envoyer sur Discord.", gameName:"Nom du jeu *", discordOptional:"Lien Discord du jeu (facultatif)", platforms:"Plateformes à tester", whatTest:"Que dois-je tester ?", deadline:"Date limite (facultatif)", preview:"Aperçu du message", copyOpen:"Copier et ouvrir Discord", cancel:"Annuler", copied:"Copié ! Colle le message dans notre conversation Discord", enter:"clique n’importe où pour entrer ♪", introAlt:"Entrer dans le portfolio", profileRole:"Testeur de jeux Roblox", introText:"Je teste des jeux Roblox sur PC, mobile et console. Je trouve les bugs avant les joueurs et rédige des rapports que votre équipe peut reproduire dès le premier essai.", petTitle:"L’animal disparaît après avoir rejoint à nouveau le serveur", exampleGame:"Jeu exemple", equip:"Équipe un animal depuis l’inventaire.", rejoin:"Quitte le jeu puis rejoins le même serveur.", openInventory:"Ouvre l’inventaire.", petExpected:"L’animal est toujours équipé.", petActual:"L’animal a disparu de l’inventaire.", exampleNote:"Cet exemple est fictif et montre comment je rédige mes rapports. Les vrais rapports incluent une capture d’écran ou une vidéo.", noReviews:"Pas encore d’avis", reviewPrompt:"Tu as travaillé avec moi ? Envoie-moi un message sur Discord et j’ajouterai ton avis ici.", availabilityDays:"Vendredis, samedis et dimanches. Également les jours fériés. Tous les jours pendant les vacances d’été, d’hiver et de Pâques.", availabilityHours:"09 h 30 à 23 h 30, heure de Lisbonne (GMT+0 ou GMT+1 en été), avec des pauses pour le déjeuner et le dîner", availabilityET:"04 h 30 à 18 h 30, heure de l’Est (ET)", availabilityLanguages:"Portugais et anglais", copyNote:"Le message est copié. Colle-le dans notre conversation Discord et envoie-le.", musicOn:"♪ Musique activée", musicOff:"♪ Musique désactivée", members:"membres", online:"en ligne", playing:"en jeu", peak:"pic de CCU", visits:"Visites totales", favorites:"Favoris", onlineNow:"En ligne", discordMembers:"Membres Discord", toastCopied:"Nom Discord copié : ", myDiscord:"Mon Discord : ", robloxSoon:"Lien Roblox bientôt disponible" },
+ de: { language:"Sprache", message:"Nachricht senden", request:"Test anfragen", myRoblox:"Mein Roblox", seeGames:"Spiele ansehen", games:"Spiele", skills:"Fähigkeiten", bugReport:"Fehlerbericht", reviews:"Bewertungen", contact:"Kontakt", gamesItest:"Spiele, die ich teste", alsoTested:"Ebenfalls getestet", expand:"Alle erweitern", collapse:"Alle schließen", details:"Details", hideDetails:"Details ausblenden", joinDiscord:"Discord beitreten", playRoblox:"Auf Roblox spielen", gameTester:"Game-Tester", peakGames:"Spiele mit 15K+ CCU-Spitze", totalMembers:"Discord-Mitglieder insgesamt", onlineDiscord:"Auf Discord online", playingAll:"Jetzt spielend, alle Spiele", totalVisits:"Spielbesuche insgesamt", totalFavorites:"Spiel-Favoriten insgesamt", findingBugs:"Fehler finden", clearReports:"Klare Fehlerberichte", devices:"Getestete Geräte", retesting:"Fehlerbehebungen erneut testen", exampleBug:"Beispiel eines Fehlerberichts", title:"Titel", game:"Spiel", severity:"Schweregrad", steps:"Schritte", expected:"Erwartetes Ergebnis", actual:"Tatsächliches Ergebnis", device:"Gerät", minor:"Geringfügig", major:"Schwerwiegend", critical:"Kritisch", whatPeopleSay:"Was andere sagen", messageMe:"Nachricht senden", messageDiscord:"Mir auf Discord schreiben", onDiscord:"Tippe auf Discord in meinem Profil auf Message, um einen privaten Chat zu öffnen.", availability:"Verfügbarkeit", days:"Tage", hours:"Uhrzeit", eastern:"US-Ostküstenzeit", languages:"Sprachen", whatCanDo:"Was ich anbieten kann", findReport:"Fehler finden und melden", testDevices:"Auf PC, Mobilgerät und Konsole testen", retestUpdates:"Fehlerbehebungen nach Updates erneut testen", feedback:"Feedback zu Gameplay und Benutzeroberfläche geben", requestTitle:"Test anfragen", requestSub:"Fülle das Formular aus, damit eine fertige Nachricht für Discord erstellt wird.", gameName:"Spielname *", discordOptional:"Discord-Link des Spiels (optional)", platforms:"Zu testende Plattformen", whatTest:"Was soll ich testen?", deadline:"Frist (optional)", preview:"Nachrichtenvorschau", copyOpen:"Kopieren und Discord öffnen", cancel:"Abbrechen", copied:"Kopiert! Füge die Nachricht in unseren Discord-Chat ein", enter:"Klicke irgendwo, um einzutreten ♪", introAlt:"Portfolio öffnen", profileRole:"Roblox-Game-Tester", introText:"Ich teste Roblox-Spiele auf PC, Mobilgeräten und Konsolen. Ich finde Fehler, bevor Spieler sie entdecken, und schreibe Berichte, die dein Team sofort nachstellen kann.", petTitle:"Das Haustier verschwindet nach dem erneuten Beitritt zum Server", exampleGame:"Beispielspiel", equip:"Rüste ein Haustier aus dem Inventar aus.", rejoin:"Verlasse das Spiel und betrete denselben Server erneut.", openInventory:"Öffne das Inventar.", petExpected:"Das Haustier ist weiterhin ausgerüstet.", petActual:"Das Haustier ist aus dem Inventar verschwunden.", exampleNote:"Dies ist ein erfundenes Beispiel dafür, wie ich Berichte schreibe. Echte Berichte enthalten einen Screenshot oder ein Video.", noReviews:"Noch keine Bewertungen", reviewPrompt:"Hast du mit mir gearbeitet? Schreib mir auf Discord und ich füge deine Bewertung hier hinzu.", availabilityDays:"Freitags, samstags und sonntags. Auch an Feiertagen. Täglich während der Sommer-, Winter- und Osterferien.", availabilityHours:"09:30 bis 23:30 Uhr Lissaboner Zeit (GMT+0 oder GMT+1 im Sommer), mit Pausen für Mittag- und Abendessen", availabilityET:"04:30 bis 18:30 Uhr US-Ostküstenzeit (ET)", availabilityLanguages:"Portugiesisch und Englisch", copyNote:"Die Nachricht wurde kopiert. Füge sie in unseren Discord-Chat ein und sende sie.", musicOn:"♪ Musik an", musicOff:"♪ Musik aus", members:"Mitglieder", online:"online", playing:"spielen gerade", peak:"CCU-Spitze", visits:"Besuche insgesamt", favorites:"Favoriten", onlineNow:"Jetzt online", discordMembers:"Discord-Mitglieder", toastCopied:"Discord-Benutzername kopiert: ", myDiscord:"Mein Discord: ", robloxSoon:"Roblox-Link folgt" }
+};
+let currentLang = "en";
+const originalTextNodes = new WeakMap();
+const tr = key => (LANGS[currentLang] && LANGS[currentLang][key]) || LANGS.en[key] || key;
+const TEXT_TRANSLATIONS = {
+  "I test Roblox games on PC, mobile and console. I find bugs before players do and write reports your team can reproduce on the first try.":"introText",
+  "Games":"games","Skills":"skills","Bug report":"bugReport","Reviews":"reviews","Contact":"contact","Games I test":"gamesItest","Also tested":"alsoTested","Expand all":"expand","Finding bugs":"findingBugs","Clear reports":"clearReports","Devices I test on":"devices","Retesting fixes":"retesting","Example bug report":"exampleBug","Title":"title","Game":"game","Severity":"severity","Steps":"steps","Expected":"expected","Actual":"actual","Device":"device","Minor":"minor","Major":"major","Critical":"critical","What people say":"whatPeopleSay","Message me":"messageMe","Message me on Discord":"messageDiscord","On Discord, tap Message on my profile to open our DMs.":"onDiscord","Availability":"availability","Days":"days","Hours":"hours","US Eastern":"eastern","Languages":"languages","What I can do":"whatCanDo","Find and report bugs":"findReport","Test on PC, mobile and console":"testDevices","Retest fixes after updates":"retestUpdates","Give feedback on gameplay and UI":"feedback","Request a test":"requestTitle","Fill this in and I get a ready-made message to send me on Discord.":"requestSub","Game name *":"gameName","Game's Discord server link (optional)":"discordOptional","Platforms to test":"platforms","What should I test?":"whatTest","Deadline (optional)":"deadline","Message preview":"preview","Copy & open Discord":"copyOpen","Cancel":"cancel","The message is copied. On Discord, paste it in our DM and send.":"copyNote","click anywhere to enter ♪":"enter","Pet disappears after rejoining the server":"petTitle","Example game":"exampleGame","Equip a pet from the inventory.":"equip","Leave the game and rejoin the same server.":"rejoin","Open the inventory.":"openInventory","The pet is still equipped.":"petExpected","The pet is gone from the inventory.":"petActual","This is a made-up example to show how I write reports. Real ones come with a screenshot or video.":"exampleNote","No reviews yet":"noReviews","Worked with me? Message me on Discord and I will add your review here.":"reviewPrompt","Fridays, Saturdays and Sundays. Always on public holidays. Every day during summer, winter and Easter breaks.":"availabilityDays","09:30 to 23:30 Lisbon time (GMT+0, or GMT+1 in summer), with breaks for lunch and dinner":"availabilityHours","04:30 to 18:30 Eastern Time (ET)":"availabilityET","Portuguese and English":"availabilityLanguages","Enter the portfolio":"introAlt"
+};
+function applyLanguage(lang){
+  currentLang = LANGS[lang] ? lang : "en";
+  document.documentElement.lang = currentLang;
+  document.querySelectorAll("[data-stat-label]").forEach(el => { const k=el.dataset.statLabel; el.textContent=tr(({peakGames:"peakGames",members:"totalMembers",online:"onlineDiscord",playing:"playingAll",visits:"totalVisits",favorites:"totalFavorites"})[k]); });
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node=>{ if(!originalTextNodes.has(node)) originalTextNodes.set(node,node.nodeValue); const raw=originalTextNodes.get(node); const key=raw.trim(); const id=TEXT_TRANSLATIONS[key]; if(id){ const leading=raw.match(/^\s*/)[0], trailing=raw.match(/\s*$/)[0]; node.nodeValue=leading+tr(id)+trailing; }});
+  const ids={msgBtn:"message",reqBtn:"request",robloxBtn:"myRoblox",expandAll:"expand",msgBtn2:"messageDiscord",reqBtn2:"request",robloxBtn2:"myRoblox",rqCancel:"cancel"};
+  Object.entries(ids).forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.textContent=tr(key);});
+  const introP=document.querySelector("#intro p"); if(introP) introP.textContent=tr("enter");
+  document.querySelectorAll(".tabs button").forEach(b=>{const key={games:"games",skills:"skills",bugs:"bugReport",reviews:"reviews",contact:"contact"}[b.dataset.tab];b.textContent=tr(key);});
+  const langLabel=document.querySelector(".lang-switch label"); if(langLabel)langLabel.textContent=tr("language");
+  document.querySelectorAll(".game .actions a").forEach((a,i)=>{a.textContent=a.href.includes("discord.gg")?tr("joinDiscord"):tr("playRoblox");});
+  document.querySelectorAll(".game .actions button[aria-expanded]").forEach(b=>b.textContent=b.getAttribute("aria-expanded")==="true"?tr("hideDetails"):tr("details"));
+  document.querySelectorAll(".mini a").forEach(a=>a.textContent=tr("playRoblox"));
+  document.querySelectorAll(".game .tag,.mini .tag").forEach(el=>el.textContent=tr("gameTester"));
+  const music=document.getElementById("musicBtn"); if(music)music.textContent=music.getAttribute("aria-pressed")==="true"?tr("musicOn"):tr("musicOff");
+  document.querySelectorAll(".game .line.members").forEach(el=>{const m=el.dataset.members||"–",o=el.dataset.online||"–";el.textContent=`${m} ${tr("members")} · ${o} ${tr("online")}`;});
+  document.querySelectorAll(".game .line.playing").forEach(el=>{el.textContent=(el.dataset.value||"–")+" "+tr("playing");});
+  refreshProfileStats();
+}
+
+
+const intro = $("#intro");
+const enter = () => { intro.classList.add("gone"); document.body.classList.add("entered"); startMusic(); };
+intro.addEventListener("click", enter);
+intro.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" ") enter(); });
+$("#languageSelect").addEventListener("change", e => applyLanguage(e.target.value));
+
+function showTab(id){
+  document.querySelectorAll("section").forEach(s => s.hidden = s.id !== id);
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab===id));
+}
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { showTab(b.dataset.go); $("#games").scrollIntoView(); }));
+
+/* números: 89 982 nos cartões, 526.8M / 873.9K nos quadrados */
+const group = n => Number(n).toLocaleString("en").replace(/,/g, "\u202f");
+function compact(n){
+  n = Number(n);
+  if(n >= 1e9) return (n/1e9).toFixed(1).replace(/\.0$/,"") + "B";
+  if(n >= 1e6) return (n/1e6).toFixed(1).replace(/\.0$/,"") + "M";
+  if(n >= 1e5) return (n/1e3).toFixed(1).replace(/\.0$/,"") + "K";
+  return group(n);
+}
+const has = v => v !== undefined && v !== null;
+
+function linkBtn(label, url, cls){
+  const a = document.createElement("a");
+  a.className = "btn small " + cls; a.textContent = label; a.href = url; a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
+async function getJSON(u){ const r = await fetch(u); if(!r.ok) throw new Error("bad"); return r.json(); }
+async function getStats(g){
+  let d = {};
+  try{ d = await getJSON(`/api/stats?place=${g.placeId}&invite=${g.invite}`); }catch(e){}
+  if(!has(d.members)){
+    try{
+      const x = await getJSON(`https://discord.com/api/v10/invites/${g.invite}?with_counts=true`);
+      d.members = x.approximate_member_count; d.online = x.approximate_presence_count;
+    }catch(e){}
+  }
+  if(!has(d.playing) || !d.thumb){
+    try{
+      const u = await getJSON(`https://apis.roproxy.com/universes/v1/places/${g.placeId}/universe`);
+      const [a,b] = await Promise.allSettled([
+        getJSON(`https://games.roproxy.com/v1/games?universeIds=${u.universeId}`),
+        getJSON(`https://thumbnails.roproxy.com/v1/games/icons?universeIds=${u.universeId}&returnPolicy=PlaceHolder&size=256x256&format=Png&isCircular=false`)
+      ]);
+      if(a.status==="fulfilled" && a.value.data && a.value.data[0]){ const x=a.value.data[0]; if(!has(d.playing)){d.playing=x.playing; d.visits=x.visits; d.favorites=x.favoritedCount;} }
+      if(b.status==="fulfilled" && b.value.data && b.value.data[0] && !d.thumb) d.thumb = b.value.data[0].imageUrl;
+    }catch(e){}
+  }
+  return d;
+}
+
+const TILES = [["visits","Total visits"],["favorites","Favorites"],["playing","Playing now"],["members","Discord members"],["online","Online now"],["peak","Peak CCU"]];
+const allGameStats = new Map();
+function refreshProfileStats(){
+  const sum = key => [...allGameStats.values()].reduce((n,d)=>n+(Number(d[key])||0),0);
+  const sumDiscord = key => [...allGameStats.values()].reduce((n,d)=>n+(Number(d[key])||0),0);
+  const set=(id,v)=>{const el=$("#"+id);if(el)el.textContent=v;};
+  const values={members:sumDiscord("members"),online:sumDiscord("online"),playing:sum("playing"),visits:sum("visits"),favorites:sum("favorites")};
+  set("metricMembers",values.members?compact(values.members):"—");
+  set("metricOnline",values.online?group(values.online):"—");
+  set("metricPlaying",values.playing?group(values.playing):"—");
+  set("metricVisits",values.visits?compact(values.visits):"—");
+  set("metricFavorites",values.favorites?compact(values.favorites):"—");
+}
+const grid = $("#gameGrid");
+
+GAMES.forEach(g => {
+  const el = document.createElement("div");
+  el.className = "card game";
+
+  const head = document.createElement("div"); head.className = "head";
+  const thumb = document.createElement("div"); thumb.className = "thumb"; thumb.textContent = g.name.charAt(0);
+  const titles = document.createElement("div"); titles.className = "titles";
+  const h = document.createElement("h4"); h.textContent = g.name;
+  const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = tr("gameTester");
+  titles.append(h, tag); head.append(thumb, titles);
+
+  const lines = document.createElement("div"); lines.className = "lines";
+  const peak = document.createElement("p"); peak.className = "line"; peak.textContent = g.peak + " " + tr("peak");
+  const members = document.createElement("p"); members.className = "line members"; members.textContent = "– " + tr("members") + " · – " + tr("online");
+  const playing = document.createElement("p"); playing.className = "line playing"; playing.textContent = "– " + tr("playing");
+  lines.append(peak, members, playing);
+
+  const actions = document.createElement("div"); actions.className = "row left actions";
+  const toggle = document.createElement("button");
+  toggle.className = "btn small"; toggle.textContent = tr("details"); toggle.setAttribute("aria-expanded","false");
+  actions.append(linkBtn(tr("joinDiscord"), g.discordUrl, ""), linkBtn(tr("playRoblox"), g.robloxUrl, "light"), toggle);
+
+  const details = document.createElement("div"); details.className = "details";
+  const st = document.createElement("div"); st.className = "stats";
+  const tileVal = {};
+  TILES.forEach(([k,label]) => {
+    const d = document.createElement("div"); d.className = "stat";
+    const b = document.createElement("b"); b.textContent = k==="peak" ? g.peak : "…";
+    const sp = document.createElement("span"); sp.textContent = tr(({visits:"visits",favorites:"favorites",playing:"playing",members:"discordMembers",online:"onlineNow",peak:"peak"})[k]);
+    d.append(b, sp); st.appendChild(d); tileVal[k] = b;
+  });
+  const hide = document.createElement("button"); hide.className = "btn small"; hide.textContent = tr("hideDetails");
+  hide.addEventListener("click", () => toggle.click());
+  details.append(st, hide);
+
+  el.append(head, lines, actions, details);
+  toggle.addEventListener("click", () => {
+    const o = el.classList.toggle("open");
+    toggle.textContent = o ? tr("hideDetails") : tr("details");
+    toggle.setAttribute("aria-expanded", o);
+  });
+  grid.appendChild(el);
+
+  async function load(){
+    const d = await getStats(g);
+    if(d.thumb && !thumb.querySelector("img")){
+      const img = document.createElement("img"); img.alt = g.name + " icon"; img.src = d.thumb;
+      thumb.textContent = ""; thumb.appendChild(img);
+    }
+    const f = (v, fn) => has(v) ? fn(v) : "–";
+    members.dataset.members=f(d.members,group); members.dataset.online=f(d.online,group);
+    members.textContent = `${f(d.members, group)} ${tr("members")} · ${f(d.online, group)} ${tr("online")}`;
+    playing.dataset.value=f(d.playing,group); playing.textContent = `${f(d.playing, group)} ${tr("playing")}`;
+    allGameStats.set(g.name,d); refreshProfileStats();
+    tileVal.visits.textContent = f(d.visits, compact);
+    tileVal.favorites.textContent = f(d.favorites, compact);
+    tileVal.playing.textContent = f(d.playing, group);
+    tileVal.members.textContent = f(d.members, group);
+    tileVal.online.textContent = f(d.online, group);
+  }
+  load();
+  setInterval(load, 60000);
+});
+
+$("#expandAll").addEventListener("click", e => {
+  const cards = [...document.querySelectorAll(".game")];
+  const open = cards.some(c => !c.classList.contains("open"));
+  cards.forEach(c => {
+    c.classList.toggle("open", open);
+    const b = c.querySelector("button[aria-expanded]");
+    b.setAttribute("aria-expanded", open); b.textContent = open ? tr("hideDetails") : tr("details");
+  });
+  e.target.textContent = open ? tr("collapse") : tr("expand");
+});
+
+document.querySelectorAll("#sev button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#sev button").forEach(x => x.setAttribute("aria-pressed", x===b));
+}));
+
+function openDiscord(){
+  if(DISCORD_USER_ID){ window.open("https://discord.com/users/"+DISCORD_USER_ID, "_blank", "noopener"); return; }
+  if(navigator.clipboard) navigator.clipboard.writeText(DISCORD_USERNAME).then(()=>toast("Discord username copied: "+DISCORD_USERNAME), ()=>toast("My Discord: "+DISCORD_USERNAME));
+  else toast("My Discord: "+DISCORD_USERNAME);
+}
+function openRoblox(){
+  if(ROBLOX_URL) window.open(ROBLOX_URL, "_blank", "noopener");
+  else toast("Roblox link coming soon");
+}
+["#msgBtn","#msgBtn2"].forEach(s => $(s).addEventListener("click", openDiscord));
+["#robloxBtn","#robloxBtn2"].forEach(s => $(s).addEventListener("click", openRoblox));
+/* música */
+const bgm = $("#bgm"), musicBtn = $("#musicBtn");
+function setMusicUI(on){ musicBtn.textContent = on ? "♪ Music on" : "♪ Music off"; musicBtn.setAttribute("aria-pressed", on); }
+function startMusic(){
+  bgm.volume = 0.35;
+  const pr = bgm.play();
+  if(pr && pr.then) pr.then(() => { musicBtn.hidden = false; setMusicUI(true); })
+    .catch(err => { if(err && err.name !== "NotSupportedError"){ musicBtn.hidden = false; setMusicUI(false); } });
+}
+musicBtn.addEventListener("click", () => {
+  if(bgm.paused){ bgm.play().then(() => setMusicUI(true)).catch(() => {}); }
+  else { bgm.pause(); setMusicUI(false); }
+});
+if(MUSIC_CREDIT){ const c = $("#credit"); c.textContent = MUSIC_CREDIT; c.hidden = false; }
+
+/* reviews */
+const rl = $("#reviewList");
+if(!REVIEWS.length){
+  rl.innerHTML = '<div class="card review"><h4>No reviews yet</h4><p>Worked with me? Message me on Discord and I will add your review here.</p></div>';
+}else{
+  REVIEWS.forEach(r => {
+    const c = document.createElement("div"); c.className = "card review";
+    const h = document.createElement("h4"); h.textContent = r.name;
+    const t = document.createElement("p"); t.textContent = r.text;
+    c.append(h, t); rl.appendChild(c);
+  });
+}
+/* also tested */
+const al = $("#alsoList");
+ALSO_TESTED.forEach(g => {
+  const c = document.createElement("div"); c.className = "card mini";
+  const h = document.createElement("h4"); h.textContent = g.name;
+  const t = document.createElement("span"); t.className = "tag"; t.textContent = tr("gameTester"); t.style.alignSelf = "flex-start";
+  const pk = document.createElement("p"); pk.textContent = g.peak + " " + tr("peak");
+  c.append(h, t, pk);
+  if(g.url){ const b = linkBtn(tr("playRoblox"), g.url, "light"); b.style.alignSelf = "flex-start"; c.appendChild(b); }
+  al.appendChild(c);
+  if(g.placeId){
+    (async()=>{
+      try{
+        const u=await getJSON(`https://apis.roproxy.com/universes/v1/places/${g.placeId}/universe`);
+        const result=await getJSON(`https://games.roproxy.com/v1/games?universeIds=${u.universeId}`);
+        const x=result.data&&result.data[0];
+        if(x){const d={playing:x.playing,visits:x.visits,favorites:x.favoritedCount};allGameStats.set(g.name,d);refreshProfileStats();}
+      }catch(e){}
+    })();
+  }
+});
+/* formulário: pedir um teste */
+const dlg = $("#reqDlg"), rf = $("#reqForm"), pv = $("#rqPreview");
+function buildReq(){
+  const v = id => $("#" + id).value.trim();
+  const plats = [...rf.querySelectorAll("input[name=plat]:checked")].map(i => i.value);
+  const L = ["Hi Zez! I'd like to request a game test.", ""];
+  if(v("rq_game")) L.push("Game: " + v("rq_game"));
+  if(v("rq_link")) L.push("Link: " + v("rq_link"));
+  if(v("rq_discord")) L.push("Discord server: " + v("rq_discord"));
+  if(plats.length) L.push("Platforms: " + plats.join(", "));
+  if(v("rq_what")) L.push("What to test: " + v("rq_what"));
+  if(v("rq_deadline")) L.push("Deadline: " + v("rq_deadline"));
+  
+  return L.join("\n");
+}
+const refreshReq = () => { pv.value = buildReq(); };
+rf.addEventListener("input", refreshReq);
+rf.addEventListener("change", refreshReq);
+["#reqBtn","#reqBtn2"].forEach(s => $(s).addEventListener("click", () => { refreshReq(); dlg.showModal(); }));
+$("#rqCancel").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if(e.target === dlg) dlg.close(); });
+function fallbackCopy(msg){
+  pv.value = msg; pv.select();
+  let ok = false; try{ ok = document.execCommand("copy"); }catch(e){}
+  toast(ok ? "Copied! Paste it in our Discord DM" : "Select the message and copy it");
+}
+rf.addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = buildReq();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(msg).then(() => toast("Copied! Paste it in our Discord DM"), () => fallbackCopy(msg));
+  } else { fallbackCopy(msg); }
+  if(DISCORD_USER_ID) window.open("https://discord.com/users/" + DISCORD_USER_ID, "_blank", "noopener");
+  dlg.close();
+});
+
+applyLanguage("en");
+
+/* brilho que segue o rato nos cartões */
+if(window.matchMedia("(hover:hover)").matches){
+  document.addEventListener("pointermove", e => {
+    const c = e.target.closest ? e.target.closest(".card") : null;
+    if(!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    c.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+}
+</script>
+<script>window.va = window.va || function(){ (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
