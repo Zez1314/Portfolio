@@ -211,6 +211,11 @@ dialog::backdrop{background:rgba(5,9,18,.72);backdrop-filter:blur(3px)}
 .availbadge.on .dot{background:#4ade80;animation:pulse 2s ease-out infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
 .dlg-note.err{color:#fb7185}
+.revsummary{display:inline-flex;align-items:baseline;gap:.2rem;margin:0 0 1rem;padding:.5rem 1.1rem;border:1px solid var(--line);background:var(--card);border-radius:999px;font-weight:600;color:var(--mute)}
+.revsummary b{color:var(--accent);font-size:1.15rem;font-weight:800}
+.rtop{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;margin-bottom:.3rem}
+.rtop h4{margin:0}
+.rate{color:var(--accent);font-weight:700;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -302,6 +307,7 @@ dialog::backdrop{background:rgba(5,9,18,.72);backdrop-filter:blur(3px)}
 
   <section id="reviews" hidden>
     <h3 data-i18n="h_reviews">What people say</h3>
+    <div class="revsummary" id="reviewSummary" hidden><b id="rvAvg"></b><span id="rvCount"></span></div>
     <div class="row left" style="margin-bottom:1rem"><button class="btn main" id="revBtn" data-i18n="rv_btn">Leave a review</button></div>
     <div class="stack" id="reviewList"></div>
   </section>
@@ -403,11 +409,7 @@ const ROBLOX_URL = "https://www.roblox.com/users/7221923064/profile";
    Se a música precisar de crédito, escreve-o aqui entre as aspas. Se não precisar, deixa vazio. */
 const MUSIC_CREDIT = "";
 
-/* REVIEWS: quando alguém te der uma review, acrescenta uma linha como a de baixo
-   (sem as duas barras // no início). Cada linha acaba com uma vírgula. */
-const REVIEWS = [
-  // { name:"Nome da pessoa", text:"O que a pessoa disse." },
-];
+/* REVIEWS: as avaliações aprovadas estão no ficheiro reviews.json (na mesma pasta do index.html). */
 
 /* Limite para contar um jogo como "grande" no quadrado das estatísticas (15k+). */
 const PEAK_MIN = 15000;
@@ -600,7 +602,9 @@ const I18N = {
   "v_user": "Use 2 to 40 characters: letters, numbers, dots, underscores or hyphens.",
   "send_fail": "Sending failed. Please try again in a moment, or copy your message and send it to me on Discord.",
   "send_rate": "You've sent too many messages. Please wait a few minutes and try again.",
-  "copy_msg": "Copy my message"
+  "copy_msg": "Copy my message",
+  "rev_count_1": "{n} review",
+  "rev_count_n": "{n} reviews"
  },
  "pt": {
   "intro": "clica em qualquer sítio para entrar ♪",
@@ -754,7 +758,9 @@ const I18N = {
   "v_user": "Usa 2 a 40 carateres: letras, números, pontos, sublinhados ou hífenes.",
   "send_fail": "O envio falhou. Tenta outra vez daqui a pouco, ou copia a mensagem e envia-ma no Discord.",
   "send_rate": "Enviaste demasiadas mensagens. Espera uns minutos e tenta outra vez.",
-  "copy_msg": "Copiar a minha mensagem"
+  "copy_msg": "Copiar a minha mensagem",
+  "rev_count_1": "{n} avaliação",
+  "rev_count_n": "{n} avaliações"
  },
  "es": {
   "intro": "haz clic en cualquier sitio para entrar ♪",
@@ -908,7 +914,9 @@ const I18N = {
   "v_user": "Usa de 2 a 40 caracteres: letras, números, puntos, guiones bajos o guiones.",
   "send_fail": "El envío falló. Inténtalo de nuevo en un momento, o copia el mensaje y envíamelo por Discord.",
   "send_rate": "Has enviado demasiados mensajes. Espera unos minutos e inténtalo de nuevo.",
-  "copy_msg": "Copiar mi mensaje"
+  "copy_msg": "Copiar mi mensaje",
+  "rev_count_1": "{n} reseña",
+  "rev_count_n": "{n} reseñas"
  },
  "fr": {
   "intro": "clique n'importe où pour entrer ♪",
@@ -1062,7 +1070,9 @@ const I18N = {
   "v_user": "Utilise 2 à 40 caractères : lettres, chiffres, points, tirets bas ou traits d'union.",
   "send_fail": "L'envoi a échoué. Réessaie dans un instant, ou copie ton message et envoie-le-moi sur Discord.",
   "send_rate": "Tu as envoyé trop de messages. Attends quelques minutes et réessaie.",
-  "copy_msg": "Copier mon message"
+  "copy_msg": "Copier mon message",
+  "rev_count_1": "{n} avis",
+  "rev_count_n": "{n} avis"
  },
  "de": {
   "intro": "klick irgendwo, um einzutreten ♪",
@@ -1216,7 +1226,9 @@ const I18N = {
   "v_user": "Verwende 2 bis 40 Zeichen: Buchstaben, Zahlen, Punkte, Unterstriche oder Bindestriche.",
   "send_fail": "Das Senden ist fehlgeschlagen. Versuche es gleich noch einmal oder kopiere deine Nachricht und schick sie mir auf Discord.",
   "send_rate": "Du hast zu viele Nachrichten gesendet. Warte ein paar Minuten und versuche es erneut.",
-  "copy_msg": "Meine Nachricht kopieren"
+  "copy_msg": "Meine Nachricht kopieren",
+  "rev_count_1": "{n} Bewertung",
+  "rev_count_n": "{n} Bewertungen"
  }
 };
 
@@ -1476,18 +1488,50 @@ musicBtn.addEventListener("click", () => {
 });
 if(MUSIC_CREDIT){ const c = $("#credit"); c.textContent = MUSIC_CREDIT; c.hidden = false; }
 
-/* reviews */
+/* reviews: lidas do ficheiro reviews.json (só aparecem as que tu aprovares e acrescentares lá) */
 const rl = $("#reviewList");
-if(!REVIEWS.length){
-  rl.innerHTML = '<div class="card review"><h4 data-i18n="no_rev_h"></h4></div>';
-}else{
-  REVIEWS.forEach(r => {
-    const c = document.createElement("div"); c.className = "card review";
-    const h = document.createElement("h4"); h.textContent = r.name;
-    const tx = document.createElement("p"); tx.textContent = r.text;
-    c.append(h, tx); rl.appendChild(c);
+let REVIEWS = [], reviewsLoaded = false;
+const fmtNum = n => Number(n).toLocaleString(LANG, { maximumFractionDigits: 1 });
+function cleanReviews(a){
+  if(!Array.isArray(a)) return [];
+  return a.filter(x => x && typeof x.name === "string" && typeof x.text === "string" && x.name.trim() && x.text.trim()).map(x => {
+    const r = Number(x.rating), ok = x.rating !== undefined && x.rating !== null && x.rating !== "" && isFinite(r) && r >= 0 && r <= 10;
+    return { name: x.name.trim().slice(0, 60), text: x.text.trim().slice(0, 600), rating: ok ? r : null };
   });
 }
+function renderReviews(){
+  if(!reviewsLoaded) return;
+  rl.textContent = "";
+  const rated = REVIEWS.filter(r => r.rating !== null), sum = $("#reviewSummary");
+  if(rated.length){
+    const avg = rated.reduce((s, r) => s + r.rating, 0) / rated.length;
+    $("#rvAvg").textContent = "★ " + fmtNum(Math.round(avg * 10) / 10) + " / 10";
+    $("#rvCount").textContent = " · " + t(rated.length === 1 ? "rev_count_1" : "rev_count_n", { n: rated.length });
+    sum.hidden = false;
+  } else { sum.hidden = true; }
+  if(!REVIEWS.length){
+    const c = document.createElement("div"); c.className = "card review";
+    const h = document.createElement("h4"); h.textContent = t("no_rev_h"); c.appendChild(h); rl.appendChild(c); return;
+  }
+  REVIEWS.forEach(r => {
+    const c = document.createElement("div"); c.className = "card review";
+    const top = document.createElement("div"); top.className = "rtop";
+    const h = document.createElement("h4"); h.textContent = r.name; top.appendChild(h);
+    if(r.rating !== null){ const rt = document.createElement("span"); rt.className = "rate"; rt.textContent = fmtNum(r.rating) + " / 10"; top.appendChild(rt); }
+    const tx = document.createElement("p"); tx.textContent = r.text;
+    c.append(top, tx); rl.appendChild(c);
+  });
+}
+painters.push(renderReviews);
+async function loadReviews(){
+  try{
+    const r = await fetch("reviews.json", { cache: "no-cache" });
+    if(!r.ok) throw new Error("http " + r.status);
+    REVIEWS = cleanReviews(await r.json());
+  }catch(e){ console.warn("reviews.json não foi lido (confirma que o ficheiro está certo):", e.message); REVIEWS = []; }
+  reviewsLoaded = true; renderReviews();
+}
+loadReviews();
 
 /* dispositivos (Skills) */
 function renderDevices(){
