@@ -162,7 +162,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
   #intro p{animation:hint 2.4s ease-in-out infinite}
   .hero>*{opacity:0;transform:translateY(16px)}
   body.entered .hero>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*80ms)}
-  .hero>:nth-child(2){--i:1}.hero>:nth-child(3){--i:2}.hero>:nth-child(4){--i:3}.hero>:nth-child(5){--i:4}.hero>:nth-child(6){--i:5}.hero>:nth-child(7){--i:6}
+  .hero>:nth-child(2){--i:1}.hero>:nth-child(3){--i:2}.hero>:nth-child(4){--i:3}.hero>:nth-child(5){--i:4}.hero>:nth-child(6){--i:5}.hero>:nth-child(7){--i:6}.hero>:nth-child(8){--i:7}
   section:not([hidden]){animation:tabIn .4s ease both}
   dialog[open]{animation:pop .25s ease both}
 }
@@ -195,6 +195,22 @@ dialog::backdrop{background:rgba(5,9,18,.72);backdrop-filter:blur(3px)}
 .hstat b{display:block;font-size:1.9rem;line-height:1.15;color:var(--accent);font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .hstat span{display:block;color:var(--mute);font-size:.82rem;line-height:1.3;margin-top:.15rem}
 @media (max-width:760px){.hstats{grid-template-columns:repeat(2,1fr)}.hstat b{font-size:1.6rem}}
+#revForm label{display:block;color:var(--mute);font-size:.85rem;margin-bottom:.8rem}
+#revForm input:not([type=checkbox]),#revForm textarea{display:block;width:100%;margin-top:.3rem;background:var(--deep);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.6rem .75rem;font:inherit;font-size:.95rem}
+#revForm textarea{resize:vertical}
+#revForm input:focus,#revForm textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+#revForm fieldset{border:0;padding:0;margin:0 0 .8rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+#revForm legend{color:var(--mute);font-size:.85rem;padding:0;margin-bottom:.3rem;width:100%}
+#revForm .chk{display:inline-flex;align-items:center;gap:.4rem;margin:0;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;color:var(--text);font-size:.9rem;cursor:pointer}
+#revForm #rqPreview{color:var(--mute);font-size:.85rem;background:var(--bg)}
+#reqForm select,#revForm select{display:block;width:100%;margin-top:.3rem;background:var(--deep);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.6rem .75rem;font:inherit;font-size:.95rem}
+#reqForm .hint,#revForm .hint{display:block;margin-top:.35rem;font-size:.78rem;line-height:1.4;opacity:.85}
+.availbadge{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.1rem .55rem;max-width:100%;margin:0 auto 1.1rem;padding:.4rem .95rem;border:1px solid var(--line);background:rgba(17,27,48,.7);border-radius:999px;font-size:.85rem;color:var(--mute)}
+.availbadge b{color:var(--text);font-weight:600}
+.availbadge .dot{width:.62rem;height:.62rem;border-radius:50%;background:#7a88a3;flex:none}
+.availbadge.on .dot{background:#4ade80;animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.dlg-note.err{color:#fb7185}
 </style>
 </head>
 <body>
@@ -218,6 +234,7 @@ dialog::backdrop{background:rgba(5,9,18,.72);backdrop-filter:blur(3px)}
     <div class="row tags">
       <span class="tag" data-i18n="tag_pc">PC</span><span class="tag" data-i18n="tag_mobile">Mobile</span><span class="tag" data-i18n="tag_console">Console</span>
     </div>
+    <div class="availbadge" id="availBadge" aria-live="polite"><span class="dot"></span><b id="avLabel"></b><span id="avSub"></span></div>
     <p data-i18n="hero_p">I test Roblox games on PC, mobile and console. I find bugs before players do and write reports your team can reproduce on the first try.</p>
     <div class="row">
       <button class="btn main" id="msgBtn" data-i18n="btn_msg">Message me</button>
@@ -285,6 +302,7 @@ dialog::backdrop{background:rgba(5,9,18,.72);backdrop-filter:blur(3px)}
 
   <section id="reviews" hidden>
     <h3 data-i18n="h_reviews">What people say</h3>
+    <div class="row left" style="margin-bottom:1rem"><button class="btn main" id="revBtn" data-i18n="rv_btn">Leave a review</button></div>
     <div class="stack" id="reviewList"></div>
   </section>
 
@@ -325,25 +343,46 @@ dialog::backdrop{background:rgba(5,9,18,.72);backdrop-filter:blur(3px)}
 <dialog id="reqDlg" aria-labelledby="reqTitle">
   <div class="dlg-in">
     <h3 id="reqTitle" data-i18n="rq_title">Request a test</h3>
-    <p class="dlg-sub" data-i18n="rq_sub">Fill this in and you get a ready-made message to send me on Discord.</p>
+    <p class="dlg-sub" data-i18n="rq_sub">Fill this in and it goes straight to me on Discord.</p>
     <form id="reqForm" autocomplete="off">
-      <label><span data-i18n="rq_game">Game name *</span><input id="rq_game" required maxlength="80" data-i18n-ph="rq_game_ph"></label>
-      <label><span data-i18n="rq_link">Roblox link</span><input id="rq_link" type="url" maxlength="200" placeholder="https://www.roblox.com/games/..."></label>
-      <label><span data-i18n="rq_discord">Game's Discord server link (optional)</span><input id="rq_discord" type="url" maxlength="200" placeholder="https://discord.gg/..."></label>
+      <label><span data-i18n="rq_id">Discord ID *</span><input id="rq_id" required inputmode="numeric" pattern="[0-9]{17,20}" maxlength="20" placeholder="1430646897651093526" data-i18n-title="v_id"><span class="hint" data-i18n="rq_id_hint"></span></label>
+      <label><span data-i18n="rq_user">Discord Username *</span><input id="rq_user" required pattern="[A-Za-z0-9_.#\-]{2,40}" maxlength="40" data-i18n-ph="rq_user_ph" data-i18n-title="v_user"></label>
+      <label><span data-i18n="rq_what">Message / What do you need? *</span><textarea id="rq_what" required rows="4" maxlength="900" data-i18n-ph="rq_what_ph"></textarea></label>
+      <label><span data-i18n="rq_link">Roblox Game Server (link) *</span><input id="rq_link" type="url" required maxlength="300" placeholder="https://www.roblox.com/games/..."></label>
+      <label><span data-i18n="rq_discord">Game Discord Server (optional)</span><input id="rq_discord" type="url" maxlength="300" placeholder="https://discord.gg/..."></label>
       <fieldset>
         <legend data-i18n="rq_plat">Platforms to test</legend>
         <label class="chk"><input type="checkbox" name="plat" value="PC"><span data-i18n="tag_pc">PC</span></label>
         <label class="chk"><input type="checkbox" name="plat" value="Mobile"><span data-i18n="tag_mobile">Mobile</span></label>
         <label class="chk"><input type="checkbox" name="plat" value="Console"><span data-i18n="tag_console">Console</span></label>
       </fieldset>
-      <label><span data-i18n="rq_what">What should I test?</span><textarea id="rq_what" rows="3" maxlength="500" data-i18n-ph="rq_what_ph"></textarea></label>
       <label><span data-i18n="rq_deadline">Deadline (optional)</span><input id="rq_deadline" maxlength="60" data-i18n-ph="rq_deadline_ph"></label>
-      <label><span data-i18n="rq_preview">Message preview</span><textarea id="rqPreview" rows="6" readonly></textarea></label>
+      <input type="text" id="rq_website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="row left">
-        <button type="submit" class="btn main" data-i18n="rq_send">Copy &amp; open Discord</button>
+        <button type="submit" class="btn main" id="rqSend" data-i18n="rq_send">Submit Request</button>
         <button type="button" class="btn" id="rqCancel" data-i18n="rq_cancel">Cancel</button>
       </div>
-      <p class="dlg-note" data-i18n="rq_note">The message is copied (in English). On Discord, paste it in our DM and send.</p>
+      <p class="dlg-note" id="rqStatus" role="status" data-i18n="rq_status"></p>
+      <p class="dlg-note" id="rqCopyWrap" hidden><button type="button" class="linkbtn" id="rqCopy" data-i18n="copy_msg"></button></p>
+    </form>
+  </div>
+</dialog>
+<dialog id="revDlg" aria-labelledby="revTitle">
+  <div class="dlg-in">
+    <h3 id="revTitle" data-i18n="rv_btn">Add Review</h3>
+    <p class="dlg-sub" data-i18n="rv_sub"></p>
+    <form id="revForm" autocomplete="off">
+      <label><span data-i18n="rq_id">Discord ID *</span><input id="rv_id" required inputmode="numeric" pattern="[0-9]{17,20}" maxlength="20" placeholder="1430646897651093526" data-i18n-title="v_id"><span class="hint" data-i18n="rq_id_hint"></span></label>
+      <label><span data-i18n="rq_user">Discord Username *</span><input id="rv_user" required pattern="[A-Za-z0-9_.#\-]{2,40}" maxlength="40" data-i18n-ph="rq_user_ph" data-i18n-title="v_user"></label>
+      <label><span data-i18n="rv_text">Review *</span><textarea id="rv_text" required rows="4" maxlength="600" data-i18n-ph="rv_text_ph"></textarea></label>
+      <label><span data-i18n="rv_rating">Rating (0 to 10) *</span><select id="rv_rating" required><option value="" disabled selected>—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
+      <input type="text" id="rv_website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row left">
+        <button type="submit" class="btn main" id="rvSend" data-i18n="rv_send">Submit Review</button>
+        <button type="button" class="btn" id="rvCancel" data-i18n="rq_cancel">Cancel</button>
+      </div>
+      <p class="dlg-note" id="rvStatus" role="status" data-i18n="rv_status"></p>
+      <p class="dlg-note" id="rvCopyWrap" hidden><button type="button" class="linkbtn" id="rvCopy" data-i18n="copy_msg"></button></p>
     </form>
   </div>
 </dialog>
@@ -393,6 +432,17 @@ const ALSO_TESTED = [
   { name:"Crazy Skidlets", peak:"1k+", placeId:"130648302566429", url:"https://www.roblox.com/games/130648302566429/Crazy-Skidlets" }
 ];
 
+/* DISPONIBILIDADE (selo "Available now" no topo). Horas em hora de Lisboa.
+   days: dias da semana em que estás disponível (0=domingo, 5=sexta, 6=sábado).
+   holidays: feriados (formato AAAA-MM-DD). Atualiza todos os anos.
+   vacations: férias, de uma data a outra (inclusive). Acrescenta aqui as férias da Páscoa e do verão.
+   breaksDaily: pausas fixas todos os dias, ex.: [["13:00","14:00"],["20:00","21:00"]]. Vazio = não mostra pausas. */
+const AVAIL = {
+  tz:"Europe/Lisbon", start:"09:30", end:"23:30", days:[5,6,0], breaksDaily:[],
+  holidays:["2026-12-25","2027-01-01","2027-03-26","2027-03-28","2027-04-25","2027-05-01","2027-05-27","2027-06-10","2027-08-15","2027-10-05","2027-11-01","2027-12-01","2027-12-08","2027-12-25"],
+  vacations:[["2026-12-22","2027-01-04"]]
+};
+
 /* Dispositivos em que testas (os nomes estão nas traduções: dev_...). */
 const DEVICES = ["dev_ps5","dev_pc","dev_laptop","dev_ipad","dev_phone"];
 /* ===================== */
@@ -409,7 +459,6 @@ const I18N = {
   "btn_msg": "Message me",
   "btn_req": "Request a test",
   "btn_roblox": "My Roblox",
-  "btn_cv": "Download CV",
   "btn_games": "See games",
   "st_tested": "Games tested",
   "st_devices": "Devices I test on",
@@ -477,7 +526,7 @@ const I18N = {
   "b_dev_v": "PC, Roblox app",
   "b_note": "This is a made-up example to show how I write reports. Real ones come with a screenshot or video.",
   "h_reviews": "What people say",
-  "no_rev_h": "No reviews yet",
+  "no_rev_h": "No reviews yet!",
   "no_rev_p": "Worked with me? Message me on Discord and I will add your review here.",
   "h_contact": "Message me",
   "on_discord": "zez1314 on Discord",
@@ -500,25 +549,58 @@ const I18N = {
   "music_on": "♪ Music on",
   "music_off": "♪ Music off",
   "rq_title": "Request a test",
-  "rq_sub": "Fill this in and you get a ready-made message to send me on Discord.",
+  "rq_sub": "Fill this in and it goes straight to me on Discord.",
   "rq_game": "Game name *",
   "rq_game_ph": "Name of your game",
-  "rq_link": "Roblox link",
-  "rq_discord": "Game's Discord server link (optional)",
+  "rq_link": "Roblox Game Server (link) *",
+  "rq_discord": "Game Discord Server (optional)",
   "rq_plat": "Platforms to test",
-  "rq_what": "What should I test?",
-  "rq_what_ph": "New update, a feature, bugs in the shop...",
+  "rq_what": "Message / What do you need? *",
+  "rq_what_ph": "Tell me what you want me to test...",
   "rq_deadline": "Deadline (optional)",
   "rq_deadline_ph": "e.g. before Friday",
   "rq_preview": "Message preview",
-  "rq_send": "Copy & open Discord",
+  "rq_send": "Submit Request",
   "rq_cancel": "Cancel",
   "rq_note": "The message is copied (in English). On Discord, paste it in our DM and send.",
-  "t_copied": "Copied! Paste it in our Discord DM",
+  "t_copied": "Message copied! You can send it to me on Discord.",
   "t_copy_manual": "Select the message and copy it",
   "t_soon": "Link coming soon",
   "t_dc_copied": "Discord username copied: {u}",
-  "t_dc_user": "My Discord: {u}"
+  "t_dc_user": "My Discord: {u}",
+  "btn_cv": "Download CV",
+  "av_now": "Available now",
+  "av_until": "until {t}",
+  "av_off": "Not available right now",
+  "av_back_today": "back today at {t}",
+  "av_back": "back {d} at {t}",
+  "av_local": "Lisbon time {t}",
+  "rq_user": "Discord Username *",
+  "rq_user_ph": "e.g. zez1314",
+  "rq_id": "Discord ID *",
+  "rq_id_hint": "Helps me find you. On Discord: Settings, Advanced, turn on Developer Mode, then right-click your name and choose Copy User ID.",
+  "rq_sending": "Sending…",
+  "rq_status": "Your request goes straight to me on Discord. I'll reply to the Discord you give.",
+  "rq_fail": "Couldn't send it automatically. Use the link below to copy the message and send it on Discord.",
+  "rq_copy": "Or copy the message and send it on Discord yourself",
+  "t_sent": "Request sent! I'll reply on Discord.",
+  "rv_btn": "Add Review",
+  "rv_sub": "Your review is sent to me for approval. It only appears on this page after I approve it.",
+  "rv_name": "Your name *",
+  "rv_name_ph": "Name or nickname",
+  "rv_game": "Game you worked on (optional)",
+  "rv_rating": "Rating (0 to 10) *",
+  "rv_text": "Review *",
+  "rv_text_ph": "Write your review here...",
+  "rv_user": "Your Discord username (optional)",
+  "rv_send": "Submit Review",
+  "rv_status": "Your review is pending approval. It won't appear publicly until I approve it.",
+  "t_rev_sent": "Review sent! It will appear here after I approve it.",
+  "v_id": "The Discord ID is a number with 17 to 20 digits.",
+  "v_user": "Use 2 to 40 characters: letters, numbers, dots, underscores or hyphens.",
+  "send_fail": "Sending failed. Please try again in a moment, or copy your message and send it to me on Discord.",
+  "send_rate": "You've sent too many messages. Please wait a few minutes and try again.",
+  "copy_msg": "Copy my message"
  },
  "pt": {
   "intro": "clica em qualquer sítio para entrar ♪",
@@ -531,7 +613,6 @@ const I18N = {
   "btn_msg": "Fala comigo",
   "btn_req": "Pedir um teste",
   "btn_roblox": "O meu Roblox",
-  "btn_cv": "Descarregar CV",
   "btn_games": "Ver jogos",
   "st_tested": "Jogos testados",
   "st_devices": "Dispositivos de teste",
@@ -599,7 +680,7 @@ const I18N = {
   "b_dev_v": "PC, aplicação do Roblox",
   "b_note": "Este é um exemplo inventado para mostrar como escrevo relatórios. Os reais vêm com uma captura de ecrã ou um vídeo.",
   "h_reviews": "O que dizem as pessoas",
-  "no_rev_h": "Ainda sem avaliações",
+  "no_rev_h": "Ainda sem avaliações!",
   "no_rev_p": "Trabalhaste comigo? Manda-me mensagem no Discord e eu junto aqui a tua avaliação.",
   "h_contact": "Fala comigo",
   "on_discord": "zez1314 no Discord",
@@ -622,25 +703,58 @@ const I18N = {
   "music_on": "♪ Música ligada",
   "music_off": "♪ Música desligada",
   "rq_title": "Pedir um teste",
-  "rq_sub": "Preenche isto e ficas com uma mensagem pronta para me enviares no Discord.",
+  "rq_sub": "Preenche isto e chega direto a mim no Discord.",
   "rq_game": "Nome do jogo *",
   "rq_game_ph": "Nome do teu jogo",
-  "rq_link": "Link do Roblox",
-  "rq_discord": "Link do servidor de Discord do jogo (opcional)",
+  "rq_link": "Servidor do jogo no Roblox (link) *",
+  "rq_discord": "Servidor de Discord do jogo (opcional)",
   "rq_plat": "Plataformas a testar",
-  "rq_what": "O que devo testar?",
-  "rq_what_ph": "Atualização nova, uma funcionalidade, bugs na loja...",
+  "rq_what": "Mensagem / O que precisas? *",
+  "rq_what_ph": "Explica o que queres que eu teste...",
   "rq_deadline": "Prazo (opcional)",
   "rq_deadline_ph": "ex.: antes de sexta",
   "rq_preview": "Pré-visualização da mensagem",
-  "rq_send": "Copiar e abrir o Discord",
+  "rq_send": "Enviar pedido",
   "rq_cancel": "Cancelar",
   "rq_note": "A mensagem é copiada (em inglês). No Discord, cola-a nas nossas mensagens privadas e envia.",
-  "t_copied": "Copiado! Cola nas nossas mensagens privadas do Discord",
+  "t_copied": "Mensagem copiada! Podes enviá-la no Discord.",
   "t_copy_manual": "Seleciona a mensagem e copia-a",
   "t_soon": "Link em breve",
   "t_dc_copied": "Nome de utilizador do Discord copiado: {u}",
-  "t_dc_user": "O meu Discord: {u}"
+  "t_dc_user": "O meu Discord: {u}",
+  "btn_cv": "Descarregar CV",
+  "av_now": "Disponível agora",
+  "av_until": "até às {t}",
+  "av_off": "Indisponível neste momento",
+  "av_back_today": "volto hoje às {t}",
+  "av_back": "volto {d} às {t}",
+  "av_local": "hora de Lisboa {t}",
+  "rq_user": "Username do Discord *",
+  "rq_user_ph": "ex.: zez1314",
+  "rq_id": "ID do Discord *",
+  "rq_id_hint": "Ajuda-me a encontrar-te. No Discord: Definições, Avançadas, liga o Modo de programador, depois clica com o botão direito no teu nome e escolhe Copiar ID do utilizador.",
+  "rq_sending": "A enviar…",
+  "rq_status": "O teu pedido chega direto a mim no Discord. Respondo ao Discord que indicares.",
+  "rq_fail": "Não foi possível enviar automaticamente. Usa o link abaixo para copiar a mensagem e enviá-la no Discord.",
+  "rq_copy": "Ou copia a mensagem e envia-a tu no Discord",
+  "t_sent": "Pedido enviado! Respondo no Discord.",
+  "rv_btn": "Adicionar avaliação",
+  "rv_sub": "A tua avaliação é enviada para mim para aprovação. Só aparece nesta página depois de eu a aprovar.",
+  "rv_name": "O teu nome *",
+  "rv_name_ph": "Nome ou alcunha",
+  "rv_game": "Jogo em que trabalhámos (opcional)",
+  "rv_rating": "Classificação (0 a 10) *",
+  "rv_text": "Avaliação *",
+  "rv_text_ph": "Escreve aqui a tua avaliação...",
+  "rv_user": "O teu username do Discord (opcional)",
+  "rv_send": "Enviar avaliação",
+  "rv_status": "A tua avaliação fica pendente de aprovação. Não aparece publicamente até eu a aprovar.",
+  "t_rev_sent": "Avaliação enviada! Aparece aqui depois de eu a aprovar.",
+  "v_id": "O ID do Discord é um número com 17 a 20 dígitos.",
+  "v_user": "Usa 2 a 40 carateres: letras, números, pontos, sublinhados ou hífenes.",
+  "send_fail": "O envio falhou. Tenta outra vez daqui a pouco, ou copia a mensagem e envia-ma no Discord.",
+  "send_rate": "Enviaste demasiadas mensagens. Espera uns minutos e tenta outra vez.",
+  "copy_msg": "Copiar a minha mensagem"
  },
  "es": {
   "intro": "haz clic en cualquier sitio para entrar ♪",
@@ -653,7 +767,6 @@ const I18N = {
   "btn_msg": "Escríbeme",
   "btn_req": "Solicitar una prueba",
   "btn_roblox": "Mi Roblox",
-  "btn_cv": "Descargar CV",
   "btn_games": "Ver juegos",
   "st_tested": "Juegos probados",
   "st_devices": "Dispositivos de prueba",
@@ -721,7 +834,7 @@ const I18N = {
   "b_dev_v": "PC, aplicación de Roblox",
   "b_note": "Este es un ejemplo inventado para mostrar cómo escribo los informes. Los reales llevan una captura de pantalla o un vídeo.",
   "h_reviews": "Lo que dice la gente",
-  "no_rev_h": "Aún no hay reseñas",
+  "no_rev_h": "¡Aún no hay reseñas!",
   "no_rev_p": "¿Has trabajado conmigo? Escríbeme por Discord y añadiré tu reseña aquí.",
   "h_contact": "Escríbeme",
   "on_discord": "zez1314 en Discord",
@@ -744,25 +857,58 @@ const I18N = {
   "music_on": "♪ Música activada",
   "music_off": "♪ Música desactivada",
   "rq_title": "Solicitar una prueba",
-  "rq_sub": "Rellena esto y tendrás un mensaje ya preparado para enviarme por Discord.",
+  "rq_sub": "Rellena esto y me llega directamente por Discord.",
   "rq_game": "Nombre del juego *",
   "rq_game_ph": "Nombre de tu juego",
-  "rq_link": "Enlace de Roblox",
-  "rq_discord": "Enlace del servidor de Discord del juego (opcional)",
+  "rq_link": "Servidor del juego en Roblox (enlace) *",
+  "rq_discord": "Servidor de Discord del juego (opcional)",
   "rq_plat": "Plataformas a probar",
-  "rq_what": "¿Qué debo probar?",
-  "rq_what_ph": "Actualización nueva, una función, errores en la tienda...",
+  "rq_what": "Mensaje / ¿Qué necesitas? *",
+  "rq_what_ph": "Cuéntame qué quieres que pruebe...",
   "rq_deadline": "Plazo (opcional)",
   "rq_deadline_ph": "p. ej.: antes del viernes",
   "rq_preview": "Vista previa del mensaje",
-  "rq_send": "Copiar y abrir Discord",
+  "rq_send": "Enviar solicitud",
   "rq_cancel": "Cancelar",
   "rq_note": "El mensaje se copia (en inglés). En Discord, pégalo en nuestros mensajes privados y envíalo.",
-  "t_copied": "¡Copiado! Pégalo en nuestros mensajes privados de Discord",
+  "t_copied": "¡Mensaje copiado! Puedes enviármelo por Discord.",
   "t_copy_manual": "Selecciona el mensaje y cópialo",
   "t_soon": "Enlace próximamente",
   "t_dc_copied": "Usuario de Discord copiado: {u}",
-  "t_dc_user": "Mi Discord: {u}"
+  "t_dc_user": "Mi Discord: {u}",
+  "btn_cv": "Descargar CV",
+  "av_now": "Disponible ahora",
+  "av_until": "hasta las {t}",
+  "av_off": "No disponible ahora",
+  "av_back_today": "vuelvo hoy a las {t}",
+  "av_back": "vuelvo el {d} a las {t}",
+  "av_local": "hora de Lisboa {t}",
+  "rq_user": "Usuario de Discord *",
+  "rq_user_ph": "p. ej.: zez1314",
+  "rq_id": "ID de Discord *",
+  "rq_id_hint": "Me ayuda a encontrarte. En Discord: Ajustes, Avanzado, activa el Modo desarrollador, luego haz clic derecho en tu nombre y elige Copiar ID de usuario.",
+  "rq_sending": "Enviando…",
+  "rq_status": "Tu solicitud me llega directamente por Discord. Responderé al Discord que indiques.",
+  "rq_fail": "No se pudo enviar automáticamente. Usa el enlace de abajo para copiar el mensaje y enviarlo por Discord.",
+  "rq_copy": "O copia el mensaje y envíalo tú por Discord",
+  "t_sent": "¡Solicitud enviada! Responderé por Discord.",
+  "rv_btn": "Añadir reseña",
+  "rv_sub": "Tu reseña me llega para su aprobación. Solo aparece en esta página después de que la apruebe.",
+  "rv_name": "Tu nombre *",
+  "rv_name_ph": "Nombre o apodo",
+  "rv_game": "Juego en el que trabajamos (opcional)",
+  "rv_rating": "Valoración (0 a 10) *",
+  "rv_text": "Reseña *",
+  "rv_text_ph": "Escribe aquí tu reseña...",
+  "rv_user": "Tu usuario de Discord (opcional)",
+  "rv_send": "Enviar reseña",
+  "rv_status": "Tu reseña queda pendiente de aprobación. No aparecerá públicamente hasta que la apruebe.",
+  "t_rev_sent": "¡Reseña enviada! Aparecerá aquí cuando la apruebe.",
+  "v_id": "El ID de Discord es un número de 17 a 20 dígitos.",
+  "v_user": "Usa de 2 a 40 caracteres: letras, números, puntos, guiones bajos o guiones.",
+  "send_fail": "El envío falló. Inténtalo de nuevo en un momento, o copia el mensaje y envíamelo por Discord.",
+  "send_rate": "Has enviado demasiados mensajes. Espera unos minutos e inténtalo de nuevo.",
+  "copy_msg": "Copiar mi mensaje"
  },
  "fr": {
   "intro": "clique n'importe où pour entrer ♪",
@@ -775,7 +921,6 @@ const I18N = {
   "btn_msg": "Écris-moi",
   "btn_req": "Demander un test",
   "btn_roblox": "Mon Roblox",
-  "btn_cv": "Télécharger le CV",
   "btn_games": "Voir les jeux",
   "st_tested": "Jeux testés",
   "st_devices": "Appareils de test",
@@ -843,7 +988,7 @@ const I18N = {
   "b_dev_v": "PC, application Roblox",
   "b_note": "Ceci est un exemple inventé pour montrer comment j'écris mes rapports. Les vrais sont accompagnés d'une capture d'écran ou d'une vidéo.",
   "h_reviews": "Ce que disent les gens",
-  "no_rev_h": "Pas encore d'avis",
+  "no_rev_h": "Pas encore d'avis !",
   "no_rev_p": "Tu as travaillé avec moi ? Écris-moi sur Discord et j'ajouterai ton avis ici.",
   "h_contact": "Écris-moi",
   "on_discord": "zez1314 sur Discord",
@@ -866,25 +1011,58 @@ const I18N = {
   "music_on": "♪ Musique activée",
   "music_off": "♪ Musique désactivée",
   "rq_title": "Demander un test",
-  "rq_sub": "Remplis ceci et tu obtiens un message prêt à m'envoyer sur Discord.",
+  "rq_sub": "Remplis ceci et ça m'arrive directement sur Discord.",
   "rq_game": "Nom du jeu *",
   "rq_game_ph": "Nom de ton jeu",
-  "rq_link": "Lien Roblox",
-  "rq_discord": "Lien du serveur Discord du jeu (facultatif)",
+  "rq_link": "Serveur du jeu sur Roblox (lien) *",
+  "rq_discord": "Serveur Discord du jeu (facultatif)",
   "rq_plat": "Plateformes à tester",
-  "rq_what": "Que dois-je tester ?",
-  "rq_what_ph": "Nouvelle mise à jour, une fonctionnalité, des bugs dans la boutique...",
+  "rq_what": "Message / De quoi as-tu besoin ? *",
+  "rq_what_ph": "Explique-moi ce que tu veux que je teste...",
   "rq_deadline": "Échéance (facultatif)",
   "rq_deadline_ph": "ex. : avant vendredi",
   "rq_preview": "Aperçu du message",
-  "rq_send": "Copier et ouvrir Discord",
+  "rq_send": "Envoyer la demande",
   "rq_cancel": "Annuler",
   "rq_note": "Le message est copié (en anglais). Sur Discord, colle-le dans nos messages privés et envoie-le.",
-  "t_copied": "Copié ! Colle-le dans nos messages privés Discord",
+  "t_copied": "Message copié ! Tu peux me l'envoyer sur Discord.",
   "t_copy_manual": "Sélectionne le message et copie-le",
   "t_soon": "Lien bientôt disponible",
   "t_dc_copied": "Nom d'utilisateur Discord copié : {u}",
-  "t_dc_user": "Mon Discord : {u}"
+  "t_dc_user": "Mon Discord : {u}",
+  "btn_cv": "Télécharger le CV",
+  "av_now": "Disponible maintenant",
+  "av_until": "jusqu'à {t}",
+  "av_off": "Indisponible pour le moment",
+  "av_back_today": "de retour aujourd'hui à {t}",
+  "av_back": "de retour {d} à {t}",
+  "av_local": "heure de Lisbonne {t}",
+  "rq_user": "Nom d'utilisateur Discord *",
+  "rq_user_ph": "ex. : zez1314",
+  "rq_id": "ID Discord *",
+  "rq_id_hint": "M'aide à te trouver. Sur Discord : Paramètres, Avancés, active le Mode développeur, puis fais un clic droit sur ton nom et choisis Copier l'identifiant utilisateur.",
+  "rq_sending": "Envoi…",
+  "rq_status": "Ta demande m'arrive directement sur Discord. Je répondrai sur le Discord que tu indiques.",
+  "rq_fail": "Envoi automatique impossible. Utilise le lien ci-dessous pour copier le message et l'envoyer sur Discord.",
+  "rq_copy": "Ou copie le message et envoie-le toi-même sur Discord",
+  "t_sent": "Demande envoyée ! Je répondrai sur Discord.",
+  "rv_btn": "Ajouter un avis",
+  "rv_sub": "Ton avis m'est envoyé pour validation. Il n'apparaît sur cette page qu'après mon approbation.",
+  "rv_name": "Ton nom *",
+  "rv_name_ph": "Nom ou pseudo",
+  "rv_game": "Jeu sur lequel nous avons travaillé (facultatif)",
+  "rv_rating": "Note (0 à 10) *",
+  "rv_text": "Avis *",
+  "rv_text_ph": "Écris ton avis ici...",
+  "rv_user": "Ton nom d'utilisateur Discord (facultatif)",
+  "rv_send": "Envoyer l'avis",
+  "rv_status": "Ton avis est en attente d'approbation. Il ne sera pas public tant que je ne l'aurai pas approuvé.",
+  "t_rev_sent": "Avis envoyé ! Il apparaîtra ici après mon approbation.",
+  "v_id": "L'ID Discord est un nombre de 17 à 20 chiffres.",
+  "v_user": "Utilise 2 à 40 caractères : lettres, chiffres, points, tirets bas ou traits d'union.",
+  "send_fail": "L'envoi a échoué. Réessaie dans un instant, ou copie ton message et envoie-le-moi sur Discord.",
+  "send_rate": "Tu as envoyé trop de messages. Attends quelques minutes et réessaie.",
+  "copy_msg": "Copier mon message"
  },
  "de": {
   "intro": "klick irgendwo, um einzutreten ♪",
@@ -897,7 +1075,6 @@ const I18N = {
   "btn_msg": "Schreib mir",
   "btn_req": "Test anfragen",
   "btn_roblox": "Mein Roblox",
-  "btn_cv": "Lebenslauf herunterladen",
   "btn_games": "Spiele ansehen",
   "st_tested": "Getestete Spiele",
   "st_devices": "Testgeräte",
@@ -965,7 +1142,7 @@ const I18N = {
   "b_dev_v": "PC, Roblox-App",
   "b_note": "Das ist ein ausgedachtes Beispiel, das zeigt, wie ich Berichte schreibe. Echte Berichte kommen mit Screenshot oder Video.",
   "h_reviews": "Was andere sagen",
-  "no_rev_h": "Noch keine Bewertungen",
+  "no_rev_h": "Noch keine Bewertungen!",
   "no_rev_p": "Schon mit mir gearbeitet? Schreib mir auf Discord und ich füge deine Bewertung hier hinzu.",
   "h_contact": "Schreib mir",
   "on_discord": "zez1314 auf Discord",
@@ -988,25 +1165,58 @@ const I18N = {
   "music_on": "♪ Musik an",
   "music_off": "♪ Musik aus",
   "rq_title": "Test anfragen",
-  "rq_sub": "Fülle das aus und du bekommst eine fertige Nachricht, die du mir auf Discord schicken kannst.",
+  "rq_sub": "Fülle das aus und es kommt direkt bei mir auf Discord an.",
   "rq_game": "Spielname *",
   "rq_game_ph": "Name deines Spiels",
-  "rq_link": "Roblox-Link",
-  "rq_discord": "Link zum Discord-Server des Spiels (optional)",
+  "rq_link": "Roblox-Spielserver (Link) *",
+  "rq_discord": "Discord-Server des Spiels (optional)",
   "rq_plat": "Zu testende Plattformen",
-  "rq_what": "Was soll ich testen?",
-  "rq_what_ph": "Neues Update, ein Feature, Bugs im Shop...",
+  "rq_what": "Nachricht / Was brauchst du? *",
+  "rq_what_ph": "Erkläre mir, was ich testen soll...",
   "rq_deadline": "Frist (optional)",
   "rq_deadline_ph": "z. B. vor Freitag",
   "rq_preview": "Nachrichtenvorschau",
-  "rq_send": "Kopieren & Discord öffnen",
+  "rq_send": "Anfrage absenden",
   "rq_cancel": "Abbrechen",
   "rq_note": "Die Nachricht wird kopiert (auf Englisch). Füge sie auf Discord in unseren Direktnachrichten ein und sende sie ab.",
-  "t_copied": "Kopiert! Füge sie in unseren Discord-Direktnachrichten ein",
+  "t_copied": "Nachricht kopiert! Du kannst sie mir auf Discord schicken.",
   "t_copy_manual": "Markiere die Nachricht und kopiere sie",
   "t_soon": "Link folgt bald",
   "t_dc_copied": "Discord-Benutzername kopiert: {u}",
-  "t_dc_user": "Mein Discord: {u}"
+  "t_dc_user": "Mein Discord: {u}",
+  "btn_cv": "Lebenslauf herunterladen",
+  "av_now": "Jetzt verfügbar",
+  "av_until": "bis {t} Uhr",
+  "av_off": "Gerade nicht verfügbar",
+  "av_back_today": "heute ab {t} Uhr wieder da",
+  "av_back": "wieder da am {d} um {t} Uhr",
+  "av_local": "Lissabonner Zeit {t}",
+  "rq_user": "Discord-Benutzername *",
+  "rq_user_ph": "z. B. zez1314",
+  "rq_id": "Discord-ID *",
+  "rq_id_hint": "Hilft mir, dich zu finden. In Discord: Einstellungen, Erweitert, Entwicklermodus einschalten, dann Rechtsklick auf deinen Namen und Benutzer-ID kopieren wählen.",
+  "rq_sending": "Wird gesendet…",
+  "rq_status": "Deine Anfrage kommt direkt bei mir auf Discord an. Ich antworte auf den Discord, den du angibst.",
+  "rq_fail": "Automatisches Senden hat nicht geklappt. Nutze den Link unten, um die Nachricht zu kopieren und auf Discord zu senden.",
+  "rq_copy": "Oder kopiere die Nachricht und sende sie selbst auf Discord",
+  "t_sent": "Anfrage gesendet! Ich antworte auf Discord.",
+  "rv_btn": "Bewertung hinzufügen",
+  "rv_sub": "Deine Bewertung geht zur Freigabe an mich. Sie erscheint erst nach meiner Freigabe auf dieser Seite.",
+  "rv_name": "Dein Name *",
+  "rv_name_ph": "Name oder Spitzname",
+  "rv_game": "Spiel, an dem wir gearbeitet haben (optional)",
+  "rv_rating": "Bewertung (0 bis 10) *",
+  "rv_text": "Bewertung *",
+  "rv_text_ph": "Schreibe hier deine Bewertung...",
+  "rv_user": "Dein Discord-Benutzername (optional)",
+  "rv_send": "Bewertung absenden",
+  "rv_status": "Deine Bewertung wartet auf Freigabe. Sie wird erst öffentlich, wenn ich sie freigebe.",
+  "t_rev_sent": "Bewertung gesendet! Sie erscheint hier nach meiner Freigabe.",
+  "v_id": "Die Discord-ID ist eine Zahl mit 17 bis 20 Ziffern.",
+  "v_user": "Verwende 2 bis 40 Zeichen: Buchstaben, Zahlen, Punkte, Unterstriche oder Bindestriche.",
+  "send_fail": "Das Senden ist fehlgeschlagen. Versuche es gleich noch einmal oder kopiere deine Nachricht und schick sie mir auf Discord.",
+  "send_rate": "Du hast zu viele Nachrichten gesendet. Warte ein paar Minuten und versuche es erneut.",
+  "copy_msg": "Meine Nachricht kopieren"
  }
 };
 
@@ -1269,7 +1479,7 @@ if(MUSIC_CREDIT){ const c = $("#credit"); c.textContent = MUSIC_CREDIT; c.hidden
 /* reviews */
 const rl = $("#reviewList");
 if(!REVIEWS.length){
-  rl.innerHTML = '<div class="card review"><h4 data-i18n="no_rev_h"></h4><p data-i18n="no_rev_p"></p></div>';
+  rl.innerHTML = '<div class="card review"><h4 data-i18n="no_rev_h"></h4></div>';
 }else{
   REVIEWS.forEach(r => {
     const c = document.createElement("div"); c.className = "card review";
@@ -1301,40 +1511,127 @@ ALSO_TESTED.forEach(g => {
   setInterval(load, 60000);
 });
 
-/* formulário: pedir um teste (a mensagem copiada é sempre em inglês) */
-const dlg = $("#reqDlg"), rf = $("#reqForm"), pv = $("#rqPreview");
+/* ---------- formulários: envio para o Discord (/api/request-test e /api/review) ---------- */
+const dlg = $("#reqDlg"), rf = $("#reqForm"), rvDlg = $("#revDlg"), rvf = $("#revForm");
+const val = id => $("#" + id).value.trim();
+function setStatus(el, key, isErr){ el.dataset.i18n = key; el.textContent = t(key); el.classList.toggle("err", !!isErr); }
+async function postJSON(url, data){
+  const r = await fetch(url, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify(data) });
+  const d = await r.json().catch(() => ({}));
+  if(!(r.ok && d.ok)){ const e = new Error(d.error || "failed"); e.status = r.status; throw e; }
+}
+/* plano B: só copia a mensagem (não abre o Discord) */
+function copyOnly(msg, host){
+  const done = ok => toast(ok ? t("t_copied") : t("t_copy_manual"));
+  const old = () => {
+    const ta = document.createElement("textarea"); ta.value = msg; ta.setAttribute("readonly",""); ta.style.cssText = "position:fixed;left:-9999px;top:0";
+    host.appendChild(ta); ta.select();
+    let ok = false; try{ ok = document.execCommand("copy"); }catch(e){}
+    ta.remove(); done(ok);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(() => done(true), old); else old();
+}
+[dlg, rvDlg].forEach(d => d.addEventListener("click", e => { if(e.target === d) d.close(); }));
+
+/* pedir um teste */
+let reqOpenedAt = 0;
+const platsOf = () => [...rf.querySelectorAll("input[name=plat]:checked")].map(i => i.value);
 function buildReq(){
-  const v = id => $("#" + id).value.trim();
-  const plats = [...rf.querySelectorAll("input[name=plat]:checked")].map(i => i.value);
   const L = ["Hi Zez! I'd like to request a game test.", ""];
-  if(v("rq_game")) L.push("Game: " + v("rq_game"));
-  if(v("rq_link")) L.push("Link: " + v("rq_link"));
-  if(v("rq_discord")) L.push("Discord server: " + v("rq_discord"));
-  if(plats.length) L.push("Platforms: " + plats.join(", "));
-  if(v("rq_what")) L.push("What to test: " + v("rq_what"));
-  if(v("rq_deadline")) L.push("Deadline: " + v("rq_deadline"));
+  L.push("Message: " + val("rq_what"));
+  L.push("Roblox Game Server: " + val("rq_link"));
+  if(val("rq_discord")) L.push("Game Discord Server: " + val("rq_discord"));
+  if(platsOf().length) L.push("Platforms: " + platsOf().join(", "));
+  if(val("rq_deadline")) L.push("Deadline: " + val("rq_deadline"));
+  L.push("My Discord: " + val("rq_user") + " (ID " + val("rq_id") + ")");
   return L.join("\n");
 }
-const refreshReq = () => { pv.value = buildReq(); };
-rf.addEventListener("input", refreshReq);
-rf.addEventListener("change", refreshReq);
-["#reqBtn","#reqBtn2"].forEach(s => $(s).addEventListener("click", () => { refreshReq(); dlg.showModal(); }));
+["#reqBtn","#reqBtn2"].forEach(s => $(s).addEventListener("click", () => {
+  reqOpenedAt = Date.now(); setStatus($("#rqStatus"), "rq_status", false); $("#rqCopyWrap").hidden = true; dlg.showModal();
+}));
 $("#rqCancel").addEventListener("click", () => dlg.close());
-dlg.addEventListener("click", e => { if(e.target === dlg) dlg.close(); });
-function fallbackCopy(msg){
-  pv.value = msg; pv.select();
-  let ok = false; try{ ok = document.execCommand("copy"); }catch(e){}
-  toast(ok ? t("t_copied") : t("t_copy_manual"));
-}
-rf.addEventListener("submit", e => {
+$("#rqCopy").addEventListener("click", () => copyOnly(buildReq(), dlg));
+rf.addEventListener("submit", async e => {
   e.preventDefault();
-  const msg = buildReq();
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(msg).then(() => toast(t("t_copied")), () => fallbackCopy(msg));
-  } else { fallbackCopy(msg); }
-  if(DISCORD_USER_ID) window.open("https://discord.com/users/" + DISCORD_USER_ID, "_blank", "noopener");
-  dlg.close();
+  const btn = $("#rqSend"); btn.disabled = true; btn.textContent = t("rq_sending");
+  try{
+    await postJSON("/api/request-test", { discordId:val("rq_id"), discordUsername:val("rq_user"), message:val("rq_what"),
+      robloxServer:val("rq_link"), gameDiscord:val("rq_discord"), platforms:platsOf(), deadline:val("rq_deadline"),
+      website:$("#rq_website").value, elapsed: Date.now() - reqOpenedAt });
+    dlg.close(); rf.reset(); toast(t("t_sent"));
+  }catch(err){
+    setStatus($("#rqStatus"), err.status === 429 ? "send_rate" : "send_fail", true);
+    $("#rqCopyWrap").hidden = (err.status === 429);
+  }
+  finally{ btn.disabled = false; btn.textContent = t("rq_send"); }
 });
+
+/* adicionar uma review (fica pendente: só aparece no site quando a aprovares) */
+let revOpenedAt = 0;
+function buildRev(){
+  return ["Hi Zez! Here is my review:", "", "Rating: " + val("rv_rating") + "/10", "Review: " + val("rv_text"),
+    "My Discord: " + val("rv_user") + " (ID " + val("rv_id") + ")"].join("\n");
+}
+$("#revBtn").addEventListener("click", () => {
+  revOpenedAt = Date.now(); setStatus($("#rvStatus"), "rv_status", false); $("#rvCopyWrap").hidden = true; rvDlg.showModal();
+});
+$("#rvCancel").addEventListener("click", () => rvDlg.close());
+$("#rvCopy").addEventListener("click", () => copyOnly(buildRev(), rvDlg));
+rvf.addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = $("#rvSend"); btn.disabled = true; btn.textContent = t("rq_sending");
+  try{
+    await postJSON("/api/review", { discordId:val("rv_id"), discordUsername:val("rv_user"), review:val("rv_text"), rating:val("rv_rating"),
+      website:$("#rv_website").value, elapsed: Date.now() - revOpenedAt });
+    rvDlg.close(); rvf.reset(); toast(t("t_rev_sent"));
+  }catch(err){
+    setStatus($("#rvStatus"), err.status === 429 ? "send_rate" : "send_fail", true);
+    $("#rvCopyWrap").hidden = (err.status === 429);
+  }
+  finally{ btn.disabled = false; btn.textContent = t("rv_send"); }
+});
+
+/* ---------- selo "Available now" ---------- */
+const toMin = s => { const a = s.split(":"); return (+a[0]) * 60 + (+a[1]); };
+const fmtMin = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+function lisbonParts(d){
+  const f = new Intl.DateTimeFormat("en-CA", { timeZone:AVAIL.tz, year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hourCycle:"h23" });
+  const o = {}; f.formatToParts(d).forEach(p => { o[p.type] = p.value; });
+  return { y:+o.year, m:+o.month, d:+o.day, mins:(+o.hour) * 60 + (+o.minute) };
+}
+function dayInfo(y, m, d, off){ const dt = new Date(Date.UTC(y, m - 1, d + off, 12)); return { iso:dt.toISOString().slice(0, 10), dow:dt.getUTCDay(), dt }; }
+function dayOk(x){ return AVAIL.days.includes(x.dow) || AVAIL.holidays.includes(x.iso) || AVAIL.vacations.some(r => x.iso >= r[0] && x.iso <= r[1]); }
+function availState(now){
+  const p = lisbonParts(now), today = dayInfo(p.y, p.m, p.d, 0), s = toMin(AVAIL.start), e = toMin(AVAIL.end);
+  const brk = AVAIL.breaksDaily.map(b => [toMin(b[0]), toMin(b[1])]);
+  const local = fmtMin(p.mins);
+  if(dayOk(today)){
+    const inB = brk.find(b => p.mins >= b[0] && p.mins < b[1]);
+    if(inB) return { on:false, local, today:true, at:fmtMin(inB[1]) };
+    if(p.mins >= s && p.mins < e){
+      const next = brk.filter(b => b[0] > p.mins).sort((a, c) => a[0] - c[0])[0];
+      return { on:true, local, until:fmtMin(next ? next[0] : e) };
+    }
+    if(p.mins < s) return { on:false, local, today:true, at:AVAIL.start };
+  }
+  for(let off = 1; off <= 400; off++){
+    const x = dayInfo(p.y, p.m, p.d, off);
+    if(dayOk(x)) return { on:false, local, day:x.dt, at:AVAIL.start };
+  }
+  return { on:false, local, at:AVAIL.start };
+}
+const avBadge = $("#availBadge"), avLabel = $("#avLabel"), avSub = $("#avSub");
+function renderAvail(){
+  const st = availState(new Date());
+  avBadge.classList.toggle("on", st.on);
+  const tail = " · " + t("av_local", { t:st.local });
+  if(st.on){ avLabel.textContent = t("av_now"); avSub.textContent = " · " + t("av_until", { t:st.until }) + tail; }
+  else if(st.today){ avLabel.textContent = t("av_off"); avSub.textContent = " · " + t("av_back_today", { t:st.at }) + tail; }
+  else if(st.day){ avLabel.textContent = t("av_off"); avSub.textContent = " · " + t("av_back", { d:st.day.toLocaleDateString(LANG, { weekday:"long", timeZone:"UTC" }), t:st.at }) + tail; }
+  else { avLabel.textContent = t("av_off"); avSub.textContent = tail; }
+}
+painters.push(renderAvail);
+setInterval(renderAvail, 30000);
 
 /* brilho que segue o rato nos cartões */
 if(window.matchMedia("(hover:hover)").matches){
@@ -1352,6 +1649,7 @@ function applyLang(){
   document.documentElement.lang = LANG;
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  document.querySelectorAll("[data-i18n-title]").forEach(el => { el.title = t(el.dataset.i18nTitle); });
   $(".langs").setAttribute("aria-label", t("lang_label"));
   document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === LANG));
   renderDevices();
