@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://zez-portfolio-tester.vercel.app/sitemap.xml
