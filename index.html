@@ -85,7 +85,8 @@ h3{font-size:1.8rem;margin:0 0 1rem;letter-spacing:-.01em}
 .tag{display:inline-block;border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:.1rem .7rem;font-size:.85rem;font-weight:600}
 
 /* cartão de jogo: quadrado */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),290px));justify-content:center;gap:1rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,290px));justify-content:center;gap:1rem}
+@media (max-width:640px){.grid{grid-template-columns:minmax(0,290px)}}
 .game{position:relative;aspect-ratio:1/1;display:flex;flex-direction:column;gap:.75rem;padding:1.1rem}
 .head{display:flex;gap:.8rem;align-items:center;height:80px}
 .thumb{width:64px;height:64px;flex:none;border-radius:14px;background:var(--chip);border:1px solid var(--line);display:grid;place-items:center;font-size:1.8rem;font-weight:600;color:var(--mute);overflow:hidden}
@@ -477,7 +478,10 @@ const GAMES = [
     discordUrl:"https://discord.gg/w76yn6BZVx" },
   { name:"Survive Deep In The Woods", placeId:"139020444733179", invite:"3BVBSDX6Ud", peak:"15k+",
     robloxUrl:"https://www.roblox.com/games/139020444733179/Survive-Deep-in-the-Woods",
-    discordUrl:"https://discord.gg/3BVBSDX6Ud" }
+    discordUrl:"https://discord.gg/3BVBSDX6Ud" },
+  { name:"Huss For Animals", placeId:"88943254661233", invite:"8zXkKF9cVn", peak:"100+",
+    robloxUrl:"https://www.roblox.com/games/88943254661233/Huss-For-Animals",
+    discordUrl:"https://discord.gg/8zXkKF9cVn" }
 ];
 
 /* ALSO TESTED: jogos mais pequenos. Para acrescentar um, copia uma linha e muda os dados.
@@ -1758,7 +1762,7 @@ GAMES.forEach(g => {
   const paint = () => {
     const d = state.d || {};
     const f = (v, fn) => has(v) ? fn(v) : "–";
-    peak.textContent = t("peak_ccu", {n: g.peak});
+    peak.textContent = g.peak ? t("peak_ccu", {n: g.peak}) : ""; peak.hidden = !g.peak;
     members.textContent = t("members_online", {m: f(d.members, group), o: f(d.online, group)});
     playing.textContent = t("playing_now", {n: f(d.playing, group)});
     toggle.textContent = el.classList.contains("open") ? t("hide_details") : t("details");
@@ -1768,7 +1772,7 @@ GAMES.forEach(g => {
     tileVal.playing.textContent = loaded ? f(d.playing, group) : "…";
     tileVal.members.textContent = loaded ? f(d.members, group) : "…";
     tileVal.online.textContent = loaded ? f(d.online, group) : "…";
-    tileVal.peak.textContent = g.peak;
+    tileVal.peak.textContent = g.peak || "–";
   };
   painters.push(paint);
 
