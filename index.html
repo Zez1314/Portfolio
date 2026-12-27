@@ -473,13 +473,13 @@ const PEAK_MIN = 15000;
    placeId = o número no link do jogo; invite = o código no fim do link do Discord;
    peak = escreve tu à mão (o Roblox não dá este número). */
 const GAMES = [
-  { name:"Find The Anomaly", placeId:"104950695908342", invite:"w76yn6BZVx", peak:"20k+",
+  { name:"Find The Anomaly", placeId:"104950695908342", invite:"w76yn6BZVx", server:"anomaly", peak:"20k+",
     robloxUrl:"https://www.roblox.com/games/104950695908342/Find-The-Anomaly",
     discordUrl:"https://discord.gg/w76yn6BZVx" },
   { name:"Survive Deep In The Woods", placeId:"139020444733179", invite:"3BVBSDX6Ud", peak:"15k+",
     robloxUrl:"https://www.roblox.com/games/139020444733179/Survive-Deep-in-the-Woods",
     discordUrl:"https://discord.gg/3BVBSDX6Ud" },
-  { name:"Huss For Animals", placeId:"88943254661233", invite:"8zXkKF9cVn", peak:"100+",
+  { name:"Huss For Animals", placeId:"88943254661233", invite:"8zXkKF9cVn", server:"anomaly", peak:"100+",
     robloxUrl:"https://www.roblox.com/games/88943254661233/Huss-For-Animals",
     discordUrl:"https://discord.gg/8zXkKF9cVn" }
 ];
@@ -1698,14 +1698,22 @@ function sumOf(field, list){
   list.forEach(g => { const d = DATA.get(g.placeId); if(d && has(d[field])){ s += Number(d[field]); c++; } });
   return {s, c};
 }
+function sumServers(field){
+  const groups = new Map();
+  ALL.filter(g => g.invite).forEach(g => { const k = g.server || g.placeId; if(!groups.has(k)) groups.set(k, []); groups.get(k).push(g); });
+  let s = 0, c = 0;
+  groups.forEach(list => { for(const g of list){ const d = DATA.get(g.placeId); if(d && has(d[field])){ s += Number(d[field]); c++; break; } } });
+  return {s, c, total: groups.size};
+}
 function recompute(){
   const withInvite = ALL.filter(g => g.invite);
   const put = (id, r, expected, fmt) => {
     if(!r.c){ return; }
     setTile(id, r.s, fmt, r.c < expected ? "+" : "");
   };
-  put("d_members", sumOf("members", withInvite), withInvite.length, compact);
-  put("d_online", sumOf("online", withInvite), withInvite.length, group);
+  const sv1 = sumServers("members"), sv2 = sumServers("online");
+  put("d_members", sv1, sv1.total, compact);
+  put("d_online", sv2, sv2.total, group);
   put("playing_all", sumOf("playing", ALL), ALL.length, group);
   put("visits_all", sumOf("visits", ALL), ALL.length, compact);
   put("favs_all", sumOf("favorites", ALL), ALL.length, compact);
